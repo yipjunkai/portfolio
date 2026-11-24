@@ -5,7 +5,7 @@ import { ArrowTopRightOnSquareIcon } from "@heroicons/react/24/solid";
 const ROWS = [
   { key: "pyvolr", href: "https://github.com/yipjunkai/pyvolr", external: true },
   { key: "secretsSpotter", href: "https://github.com/yipjunkai/secrets-spotter", external: true },
-  { key: "oceanfront", href: "https://oceanfronthardware.com", external: true },
+  { key: "oceanfront", href: "https://oceanfronthardware.com.sg/en-SG/home", external: true },
   { key: "ai4x", href: "/experience", external: false }
 ] as const;
 
