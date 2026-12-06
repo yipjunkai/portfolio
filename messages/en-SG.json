@@ -26,10 +26,10 @@
       }
     },
     "notFound": {
-      "title": "Nothing here",
-      "body": "Most failures do not announce themselves. This one did -- there is no page at this address.",
+      "title": "Page not found",
+      "body": "You can find the rest of the site below.",
       "illustrationAlt": "A figure standing at the edge of a dark void",
-      "routesLabel": "The whole site is four pages"
+      "routesLabel": "Site pages"
     },
     "error": {
       "title": "Something went wrong",
@@ -101,8 +101,8 @@
     },
     "blog": {
       "title": "Blog",
-      "subtitle": "Guides, experiments, and notes from the things I build and break.",
-      "empty": "No posts yet -- the first ones are in the works.",
+      "subtitle": "I write about what I build and what I learn from it.",
+      "empty": "No posts yet.",
       "readingTime": "{minutes} min read",
       "backToBlog": "Back to blog",
       "onThisPage": "On this page",
@@ -127,7 +127,7 @@
         },
         "blog": {
           "title": "Blog",
-          "description": "Guides, experiments, and notes on software, systems, and performance by Jun Kai."
+          "description": "Jun Kai writes about his software projects and experiments."
         }
       }
     },
@@ -135,7 +135,7 @@
       "greeting": "Hey, I'm ",
       "name": "Jun Kai",
       "location": "Singapore & US",
-      "aboutMe": "I like working on problems that seem finished before they are. At work I build across the stack; outside it, I write Rust to understand systems more deeply.",
+      "aboutMe": "I like finding out whether ‘that can’t be done’ is actually true. I’m a full-stack developer, and I write Rust in my spare time.",
       "evidence": {
         "pyvolr": {
           "label": "pyvolr",
@@ -143,15 +143,15 @@
         },
         "secretsSpotter": {
           "label": "secrets-spotter",
-          "claim": "Finds leaked credentials in files, pages and live network traffic. 60+ patterns, one Rust core, a CLI and a browser extension, plus a disclosure policy nobody asked me for."
+          "claim": "Finds leaked credentials in files, web pages and live network traffic. The CLI and browser extension share a Rust engine with more than 60 detection patterns."
         },
         "oceanfront": {
           "label": "Oceanfront Hardware",
-          "claim": "A B2B checkout-first storefront, live since 2023 and still a one-person system. One search rebuild took query latency from 700ms to 20ms."
+          "claim": "I built this online shop for trade customers and have run it on my own since it went live in 2023. One search rebuild took query latency from 700 ms to 20 ms."
         },
         "ai4x": {
           "label": "AI4X 2025",
-          "claim": "Quantifying uncertainty in physics-informed neural networks -- knowing when the model does not know."
+          "claim": "We tested a method that let physics-informed neural networks estimate uncertainty in their predictions while maintaining their accuracy."
         }
       }
     },
@@ -161,46 +161,46 @@
           "company": "Tetrix",
           "location": "Manhattan, New York",
           "position": "Software Developer",
-          "description": "Full-stack software engineer building trusted data infrastructure for private markets. Turning fund documents into traceable intelligence for capital allocators."
+          "description": "I build software that helps private-market investors extract information from fund documents and trace it back to the source."
         },
         "kipo": {
           "company": "Kipo AI",
           "location": "San Francisco",
           "position": "Software Engineering Intern",
-          "description": "Built much of the web application and the platform systems beneath it, through the scale-up from stealth to ~1,000 active users over a 2M+ component index.",
-          "bullet1": "Rewrote the authentication and session system to unblock OAuth and enterprise rollout, with cross-browser end-to-end tests guarding the flow.",
-          "bullet2": "Rebuilt the product's real-time core on Temporal, replacing a WebSocket-and-SSE patchwork and in-process state, and split chat from search -- opening product directions the original coupling had ruled out.",
-          "bullet3": "Rebuilt the deploy pipeline and test suite over several sprints -- unit, end-to-end and fuzz, with the front-end tests driven through the accessibility layer -- which surfaced and closed a backlog of latent defects."
+          "description": "I started before launch and built much of the web app and its backend as the product grew to about 1,000 active users. The app indexed more than 2 million components.",
+          "bullet1": "Rewrote authentication and session handling to support OAuth and the enterprise rollout. Added end-to-end tests for the sign-in flow across browsers.",
+          "bullet2": "Rebuilt the real-time backend on Temporal to replace a mix of WebSockets, server-sent events and in-process state. Separated chat from search so the two could evolve independently.",
+          "bullet3": "Rebuilt the deployment pipeline and test suite. Used unit, end-to-end and fuzz tests to find and fix existing bugs, with front-end tests running through the accessibility layer."
         },
         "dsbj": {
           "company": "DSBJ",
           "location": "Singapore",
           "position": "Application & Data Developer Intern",
-          "description": "Internal platform work for an electronics manufacturer -- making complex models readable to the domain experts who rely on them, and unifying login across six applications.",
-          "bullet1": "Built a model visualisation platform with LLM-based diagnostics, used day to day by the domain experts who had to interpret the models.",
-          "bullet2": "Replaced six independently built authentication systems with one -- modern password hashing, proper access and refresh tokens, and consistent session management across all six applications."
+          "description": "I built internal tools for an electronics manufacturer.",
+          "bullet1": "Built a visualisation platform with LLM-based diagnostics. Specialists used it daily to interpret models.",
+          "bullet2": "Replaced six separate authentication systems with a single sign-on system. It handled password hashing, access and refresh tokens, and sessions for all six applications."
         },
         "works": {
           "company": "Gigworks",
           "location": "Singapore",
           "position": "Mobile and Web Application Developer Intern",
           "description": "",
-          "bullet1": "Owned development across mobile and web on a revenue-generating e-commerce platform, contributing ~80% of the production codebase.",
+          "bullet1": "Developed and maintained the e-commerce platform’s mobile and web apps, contributing about 80% of its production code.",
           "bullet2": "Reduced user-reported defects by ~90%, improving checkout reliability.",
-          "bullet3": "Closed a ~6-month delivery gap by working directly against the design team's backlog."
+          "bullet3": "Closed a delivery gap of about six months by working through the design team’s backlog."
         },
         "cda": {
           "company": "Civil Defence Academy",
           "location": "Singapore",
           "position": "Mobile Application Developer",
-          "description": "Built during National Service and deployed base-wide -- Flutter and Firebase, replacing manual status tracking for 1,000+ personnel."
+          "description": "During National Service, I built and deployed an attendance app that replaced manual tracking for over 1,000 personnel across the base."
         }
       },
       "research": {
         "ai4x": {
           "conference": "AI4X 2025",
           "title": "Quantifying Uncertainty in Physics-Informed Neural Networks",
-          "description": "Deep evidential regression applied to PINNs -- a way to tell when a prediction should not be trusted. Demonstrated on Burgers and Laplace.",
+          "description": "We used deep evidential regression to estimate prediction uncertainty in physics-informed neural networks and tested it on the Burgers and Laplace equations.",
           "abstract": "We integrate a state-of-the-art method to quantify aleatoric and epistemic uncertainties in physics-informed neural networks and observe that they can be captured effectively while maintaining predictive accuracy.",
           "topic1": "Physics-Informed Neural Networks",
           "topic2": "Uncertainty Quantification"
@@ -220,19 +220,19 @@
       "oceanfrontHardware": {
         "name": "Oceanfront Hardware",
         "role": "Freelance Developer",
-        "description": "A B2B checkout-first storefront, built and still maintained end to end.",
-        "bullet1": "Took the client from offline sales to a storefront their trade customers can actually order through, as the only engineer on it.",
-        "bullet2": "Took the client through their own product catalogue, resolving inconsistencies that were quietly keeping products out of search results and category pages.",
+        "description": "I built this online shop for a hardware supplier and still maintain it on my own.",
+        "bullet1": "Gave trade customers a way to place orders online. The supplier had previously handled sales offline.",
+        "bullet2": "Worked with the supplier to fix catalogue inconsistencies that kept products out of search results and category pages.",
         "bullet3": "Server-rendered for indexability; search returns in ~20 ms, down from 700, with typo tolerance across the catalogue.",
         "mobileAlt": "The Oceanfront Hardware storefront on a phone, showing a product page"
       },
       "pyvolr": {
         "name": "pyvolr",
         "role": "Open-source Project",
-        "description": "A Python library for Black-Scholes-Merton and Black-76 pricing, all five Greeks, and implied volatility -- fully vectorised over NumPy and drop-in compatible with `py_vollib`/`vollib`.",
-        "bullet1": "Fastest in the active BSM ecosystem at scale: 1M implied-vol solves run ~2x faster than fast-vollib's numba backend and ~12x faster than opengreeks, and 1M strikes price in ~4 ms -- on a Rust core exposed via PyO3, parallelised with rayon, and still sub-microsecond on scalar input.",
-        "bullet2": "Stays f64-exact down to option prices of 1e-215, where fast-vollib, opengreeks and quantforge all begin returning silently-wrong constants -- Jackel's \"Let's Be Rational\" solver over an `erfcx`-based normal CDF, pinned against an mpmath golden ladder and differential-tested in CI.",
-        "bullet3": "Wheels for Python 3.10-3.14 across Linux, macOS and Windows, including free-threaded 3.13t and 3.14t builds, published through PyPI Trusted Publishing with no stored credentials -- plus `py_vollib` and `py_vollib_vectorized` shims that migrate existing users in one import line.",
+        "description": "A Python library for Black-Scholes-Merton and Black-76 option pricing. It computes all five Greeks and implied volatility, works on NumPy arrays and can replace `py_vollib` or `vollib`.",
+        "bullet1": "In a benchmark of 1 million implied-volatility solves, pyvolr was about twice as fast as fast-vollib’s numba backend and about 12 times as fast as opengreeks. Its Rust core, exposed through PyO3 and parallelised with rayon, prices 1 million strikes in about 4 ms. Scalar inputs take less than a microsecond.",
+        "bullet2": "Implied volatility stays exact to f64 precision down to option prices of 1e-215. At those prices, fast-vollib, opengreeks and quantforge return incorrect constants without raising an error. The solver uses Jäckel’s “Let’s Be Rational” with an `erfcx`-based normal CDF. CI checks the results against high-precision mpmath references.",
+        "bullet3": "PyPI wheels cover Python 3.10 through 3.14 on Linux, macOS and Windows, including free-threaded 3.13t and 3.14t. Releases use PyPI Trusted Publishing without stored credentials. Existing users of `py_vollib` or `py_vollib_vectorized` can switch by changing one import.",
         "chartCaptionThroughput": "Throughput vs the active BSM ecosystem (log-log, by array size)",
         "chartCaptionAccuracy": "Implied-vol accuracy deep in the tail (correct digits, higher is better)",
         "chartAltThroughput": "Throughput benchmark: pyvolr vs fast-vollib, opengreeks, and the wider BSM ecosystem, log-log by array size on an Apple M4 Pro",
@@ -241,10 +241,10 @@
       "secretsSpotter": {
         "name": "Secrets Spotter",
         "role": "Open-source Project",
-        "description": "An open-source CLI and Chrome extension that detects exposed secrets in files, directories, stdin, web pages, and network traffic -- powered by a shared Rust core.",
-        "bullet1": "Built a unified Rust detection engine with 60+ patterns (AWS, GitHub, Stripe, JWTs, private keys, and more) plus false-positive filtering via Shannon entropy, character-class diversity, and code-identifier rejection -- shared across the CLI and browser extension from a single core.",
-        "bullet2": "Shipped a CI/CD-ready CLI with SARIF output for GitHub Code Scanning, JSON mode for automation, and glob and severity filters.",
-        "bullet3": "Engineered a WASM-powered Chrome extension that scans DOM content and intercepts fetch, XHR, WebSocket, SSE, and cookies through a MAIN-world interceptor, with SHA-256 deduplication and automatic re-scan on SPA navigations -- all fully local."
+        "description": "An open-source CLI and Chrome extension for finding exposed credentials. The CLI scans files, directories and standard input. The extension scans web pages and live network traffic.",
+        "bullet1": "Both tools use the same Rust engine, which checks for more than 60 patterns, including private keys, JWTs and credentials for services such as AWS, GitHub and Stripe. To reduce false positives, the engine checks Shannon entropy and character-class diversity and rejects code identifiers.",
+        "bullet2": "The CLI exports SARIF for GitHub Code Scanning or JSON for other automation. Scans can be filtered by glob pattern and severity.",
+        "bullet3": "The Chrome extension runs the scanner locally in WebAssembly. It scans page content and uses a MAIN-world script to inspect fetch, XHR, WebSockets, server-sent events and cookies. It rescans when users navigate within a single-page app and uses SHA-256 to avoid reporting the same finding twice."
       }
     }
   }
