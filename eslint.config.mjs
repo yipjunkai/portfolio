@@ -16,8 +16,7 @@ const __dirname = dirname(fileURLToPath(import.meta.url));
 
 const configs = defineConfig(
   {
-    // ESLint flat config does not inherit .gitignore. Ignore local third-party Claude Code scripts.
-    ignores: ["node_modules", "dist", ".next", "**/*.d.ts", "public", "messages", ".claude"]
+    ignores: ["node_modules", "dist", ".next", "**/*.d.ts", "public", "messages"]
   },
   {
     languageOptions: {
