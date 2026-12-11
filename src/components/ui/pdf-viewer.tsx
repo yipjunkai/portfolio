@@ -47,6 +47,7 @@ export default function PdfViewer({ url, loadingLabel, errorLabel }: PdfViewerPr
       <Document
         file={url}
         onLoadSuccess={({ numPages }) => setNumPages(numPages)}
+        suspense={false}
         loading={<Notice>{loadingLabel}</Notice>}
         error={<Notice>{errorLabel}</Notice>}
         noData={<Notice>{errorLabel}</Notice>}

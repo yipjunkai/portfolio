@@ -50,6 +50,22 @@ test("resume dialog renders and downloads the PDF", async ({ page }) => {
   await expect(trigger).toBeFocused();
 });
 
+test("resume dialog stays open when the PDF cannot be loaded", async ({ page }) => {
+  await page.route(siteConfig.resume.url, route => route.fulfill({ status: 404 }));
+  await page.goto("/");
+
+  const trigger = page.getByRole("button", { name: "View resume" });
+  await trigger.click();
+
+  const dialog = page.getByRole("dialog", { name: "Here's my resume" });
+  await expect(dialog.getByText("The resume could not be loaded.")).toBeVisible();
+  await expect(dialog.getByRole("button", { name: "Download" })).toBeEnabled();
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(trigger).toBeFocused();
+});
+
 test("mobile menu navigates and changes the theme", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
