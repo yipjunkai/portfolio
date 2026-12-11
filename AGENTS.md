@@ -10,29 +10,26 @@ This block is written and re-added by `next dev` — verify at `node_modules/nex
 
 # Repository Instructions
 
-## Context
+Jun Kai's public portfolio at `yipjunkai.com` uses the Next.js App Router.
 
-This is Jun Kai's public portfolio at `yipjunkai.com`: a Next.js App Router site, localized for `en-SG` and `zh-SG`.
+## Product and copy
 
-Before product, copy, locale, or content changes, read `PRODUCT.md`. Before visual changes, read `DESIGN.md`. Before editing MDX posts, read `content/blog/README.md`. For additional durable engineering and operations context recovered from earlier sessions, read `PROJECT_CONTEXT.md`.
+- Write for founders and engineering leads who already have a referral. Help them verify the work quickly and reach out via the resume, email, or LinkedIn. Make GitHub evidence easy to inspect.
+- Use plain, evidence-first copy. Link claims to public artifacts, prefer dated results over changing counts, and frame engineering quality in terms of what holds up in production. Avoid unsupported claims and “rigour” as a headline.
+- Keep `en-SG` and `zh-SG` at parity in `messages/`. Use Singapore English (generally British spelling) in prose, including technical terms; keep code identifiers and package names as written. Blog bodies and the single resume PDF are English-only.
+- Keep Tetrix current and Kipo AI in the past unless Jun Kai directs otherwise. Keep Oceanfront Hardware current, leave `projects.oceanfrontHardware.bullet3` unchanged, and omit its SKU count. Keep farwatch off the site and resume until Jun Kai confirms the write-up has landed.
 
-## Architecture
+## Visual design
 
-- Application code is under `src/`; pages and layouts are under `src/app/[locale]/`.
-- User-facing English and Chinese copy lives in `messages/en-SG.json` and `messages/zh-SG.json`. Keep both locales at parity unless `PRODUCT.md` explicitly allows an exception.
-- Local MDX posts are in `content/blog/`. Blog bodies are English-only; UI chrome is localized.
-- `src/proxy.ts` applies next-intl routing. `src/config.ts` contains public site/contact links and the resume URL.
-- `cv.typ` is intentionally untracked. Do not claim a complete resume or copy audit unless it is present and explicitly reviewed.
+- Keep light and dark themes at parity: a cool neutral canvas and reading surface, with hairlines and spacing between entries. Reserve the coral-to-violet gradient for branded buttons, the default badge, and code highlights. Tech badge colours are for classification; preserve text contrast.
+- Use Geist for prose and Geist Mono for labels and code. Keep font setup in `src/app/[locale]/layout.tsx` and `src/app/globals.css`. The hero name is intentionally larger on mobile.
+- Keep the shell capped at 1280px and the reading column at 900px. The desktop rail stays visible while `<main>` scrolls; mobile uses a top bar.
+- Use 8px radii for controls and 10px for containers. Keep resting surfaces flat, reserve shadows for dialogs and interaction feedback, and preserve visible focus and reduced-motion support.
 
-## Tooling And Verification
+## Repository
 
-- Use the pinned `pnpm` version from `package.json`; do not switch package managers.
-- CI uses Node 22 and runs `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, and `pnpm build`.
-- Run the relevant checks before declaring work complete. Formatting is a required CI gate.
-- Do not read, expose, or commit `.env`, `.env.local`, credentials, or private local configuration.
-
-## Local Tool Policy
-
-- `.claude/` contains local Claude tooling and is gitignored. The product and design documents are the tracked source of truth for work that must survive across tools and machines.
-- `.mcp.json` and `opencode.json` define the same shared MCP servers for Claude Code and OpenCode. Keep them aligned.
-- MCP credentials and per-user authentication state remain local. `GSC_OAUTH_CLIENT_SECRETS_FILE` must be supplied by the client environment; do not commit its value, OAuth files, API keys, or tokens.
+- Pages and layouts are in `src/app/[locale]/`; `src/proxy.ts` handles locale routing. Public links and the resume URL live in `src/config.ts`.
+- Read `content/blog/README.md` before editing posts or the blog implementation.
+- `cv.typ` is intentionally untracked; a complete resume audit requires reviewing it explicitly.
+- Use Node 26 and the pinned pnpm in `package.json`. Run the relevant CI checks before shipping: `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm build`, and `pnpm test:e2e` after the production build.
+- OpenCode MCP settings can live in the gitignored `opencode.json`. Supply `GSC_OAUTH_CLIENT_SECRETS_FILE` through the OpenCode service environment. Keep credentials and private configuration local; do not read or commit `.env`, `.env.local`, OAuth files, or tokens.

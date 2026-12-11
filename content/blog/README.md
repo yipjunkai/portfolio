@@ -67,3 +67,9 @@ Reading time is computed automatically from the body.
 
 The site chrome (nav, index labels, dates) is translated (en-SG / zh-SG), but post
 bodies are authored once in English and served under both locales.
+
+## Implementation
+
+- The application shell's `<main>` owns page scrolling. Use it as the scroll target or observer root for blog tracking.
+- Keep `getPostHeadings()` and `rehype-slug` aligned on `GithubSlugger`'s document-order de-duplication so table-of-contents links match rendered heading IDs.
+- YAML frontmatter dates can be `Date` objects. Preserve the loader's date normalization and format date-only values in UTC.

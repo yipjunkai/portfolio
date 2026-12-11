@@ -24,9 +24,13 @@ pnpm test:e2e
 
 The browser smoke tests use the production build. Install Chromium once with `pnpm exec playwright install --only-shell chromium`.
 
+## Analytics
+
+- Google Search Console measures search discovery through its dashboard; the application does not query it at runtime.
+- PostHog runs only in production when `NEXT_PUBLIC_POSTHOG_KEY` is set, with requests relayed through `/relay-buRP`. Preserve the `content_scroll_depth` and `content_engagement` event schemas, including pathname, locale, and the relevant scroll-depth and active-time properties.
+
 ## Project Guidance
 
-- `AGENTS.md`: repository architecture and operational constraints
-- `PRODUCT.md`: product, content, and localization requirements
-- `DESIGN.md`: visual system and component rules
-- `PROJECT_CONTEXT.md`: durable implementation context
+- `AGENTS.md`: product, design, and repository guidance
+- `content/blog/README.md`: blog authoring and implementation
+- `opencode.json`: optional local OpenCode v2 MCP settings (gitignored)
