@@ -1,0 +1,10 @@
+/* Mouse hover uses viewport coordinates; Radix anchors keyboard and touch. */
+:global([data-radix-popper-content-wrapper]):has(> .following) {
+  transform: none !important;
+}
+
+.following {
+  position: fixed;
+  top: var(--hover-card-top, -100vh);
+  left: var(--hover-card-left, -100vw);
+}
