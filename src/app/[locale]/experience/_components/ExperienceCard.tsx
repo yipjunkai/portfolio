@@ -54,7 +54,7 @@ export default function Card({
           </h3>
           {header.leftSuffix && <span className="text-gray-600 dark:text-gray-400">{header.leftSuffix}</span>}
         </div>
-        {header.right && <div className="tracking-tighter italic">{header.right}</div>}
+        {header.right && <div className="pe-1 tracking-tighter italic">{header.right}</div>}
       </div>
       <h4 className="text-2xl font-bold">{title}</h4>
       {description && description.trim() !== "" && (
