@@ -179,7 +179,7 @@
           "position": "Application & Data Developer Intern",
           "description": "Built tooling for domain experts to interpret data and diagnose issues in electronics manufacturing.",
           "bullet1": "Built a system to probe traditional ML models against different scenarios and show domain experts where their predictions fell short. Additionally included LLM based diagnosis <note>coerced into pseudo-deterministic prose</note>.",
-          "bullet1Note": "Achieved when GPT-3.5 and GPT-4 was SOTA, before System-one models were present, and no pre-existing literature on it existed.",
+          "bullet1Note": "Achieved when GPT-3.5 and GPT-4 was SOTA, before System One models were present, and no pre-existing literature on it existed.",
           "bullet2": "Replaced six separate authentication systems with a single sign-on system. It handled password hashing, access and refresh tokens, and sessions for all six applications."
         },
         "works": {
