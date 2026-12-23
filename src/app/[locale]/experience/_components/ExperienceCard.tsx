@@ -5,6 +5,7 @@ import { ReactNode } from "react";
 interface CardProps {
   header: {
     left: string;
+    leftShort?: string;
     leftUrl?: string;
     leftSuffix?: string;
     right?: ReactNode;
@@ -33,6 +34,17 @@ export default function Card({
   backgroundGraphic,
   children
 }: CardProps) {
+  const heading = header.leftShort ? (
+    <>
+      <span aria-hidden="true" className="md:hidden">
+        {header.leftShort}
+      </span>
+      <span className="sr-only md:not-sr-only">{header.left}</span>
+    </>
+  ) : (
+    header.left
+  );
+
   return (
     <article className="relative space-y-4 overflow-hidden lg:space-y-6">
       {backgroundGraphic}
@@ -46,10 +58,10 @@ export default function Card({
                 rel="noopener noreferrer"
                 className="text-blue-600 underline hover:text-blue-700 dark:text-blue-400 dark:hover:text-blue-300"
               >
-                {header.left}
+                {heading}
               </a>
             ) : (
-              header.left
+              heading
             )}
           </h3>
           {header.leftSuffix && <span className="text-gray-600 dark:text-gray-400">{header.leftSuffix}</span>}

@@ -42,6 +42,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
 
   const experiences: {
     company: string;
+    companyShort?: string;
     companyUrl?: string;
     location: string;
     position: string;
@@ -136,6 +137,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
     },
     {
       company: t("jobs.cda.company"),
+      companyShort: t("jobs.cda.companyShort"),
       location: t("jobs.cda.location"),
       position: t("jobs.cda.position"),
       startDate: new Date(2020, 0, 1), // Jan 2020 (Month is 0-indexed)
@@ -183,6 +185,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
             key={experience.company}
             header={{
               left: experience.company,
+              leftShort: experience.companyShort,
               leftUrl: experience.companyUrl,
               leftSuffix: ` | ${experience.location}`,
               right: (

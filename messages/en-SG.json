@@ -192,6 +192,7 @@
         },
         "cda": {
           "company": "Civil Defence Academy",
+          "companyShort": "CDA",
           "location": "Singapore",
           "position": "Mobile Application Developer",
           "description": "During National Service, I built and deployed an attendance app that replaced manual tracking for over 1,000 personnel across the base."
