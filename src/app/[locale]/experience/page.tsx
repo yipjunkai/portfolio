@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { requireLocale } from "@/i18n/locale";
 import { getPageMetadata } from "@/lib/seo";
 import ExperienceCard from "./_components/ExperienceCard";
+import TextHoverCard from "@/components/ui/text-hover-card";
 import SectionDivider from "./_components/SectionDivider";
 import { DocumentTextIcon } from "@heroicons/react/24/solid";
 import { Badge } from "@/components/ui/badge";
@@ -51,7 +53,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
     }[];
     description: string;
     descriptionClassName?: string;
-    bulletPoints: string[];
+    bulletPoints: ReactNode[];
     patternVariant: "books" | "circuit" | "storefront" | "nodes" | "shield";
   }[] = [
     {
@@ -107,7 +109,12 @@ export default async function Experience({ params }: { params: Promise<{ locale:
         { name: "PostgreSQL", section: "database" }
       ],
       description: t("jobs.dsbj.description"),
-      bulletPoints: [t("jobs.dsbj.bullet1"), t("jobs.dsbj.bullet2")],
+      bulletPoints: [
+        t.rich("jobs.dsbj.bullet1", {
+          note: phrase => <TextHoverCard note={t("jobs.dsbj.bullet1Note")}>{phrase}</TextHoverCard>
+        }),
+        t("jobs.dsbj.bullet2")
+      ],
       patternVariant: "nodes"
     },
     {

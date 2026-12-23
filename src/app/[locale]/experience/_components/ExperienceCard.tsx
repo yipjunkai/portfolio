@@ -12,7 +12,7 @@ interface CardProps {
   title: string;
   description?: string;
   descriptionClassName?: string;
-  bulletPoints?: string[];
+  bulletPoints?: ReactNode[];
   techStack?: {
     name: string;
     section: "frontend" | "backend" | "database" | "service" | "language" | "other";
@@ -63,9 +63,9 @@ export default function Card({
       {bulletPoints.length > 0 && (
         <ul className="list-inside list-disc">
           {bulletPoints
-            .filter(point => point.trim() !== "")
-            .map(point => (
-              <li key={point} className="text-pretty">
+            .filter(point => typeof point !== "string" || point.trim() !== "")
+            .map((point, index) => (
+              <li key={typeof point === "string" ? point : index} className="text-pretty">
                 {point}
               </li>
             ))}
