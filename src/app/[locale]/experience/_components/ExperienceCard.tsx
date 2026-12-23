@@ -14,6 +14,7 @@ interface CardProps {
   description?: string;
   descriptionClassName?: string;
   bulletPoints?: ReactNode[];
+  mutedBullets?: boolean;
   techStack?: {
     name: string;
     section: "frontend" | "backend" | "database" | "service" | "language" | "other";
@@ -29,6 +30,7 @@ export default function Card({
   description,
   descriptionClassName,
   bulletPoints = [],
+  mutedBullets = false,
   techStack = [],
   techSectionLabels = {},
   backgroundGraphic,
@@ -70,10 +72,10 @@ export default function Card({
       </div>
       <h4 className="text-2xl font-bold">{title}</h4>
       {description && description.trim() !== "" && (
-        <p className={`text-pretty whitespace-pre-wrap ${descriptionClassName ?? ""}`}>{description}</p>
+        <p className={`text-lg text-pretty whitespace-pre-wrap ${descriptionClassName ?? ""}`}>{description}</p>
       )}
       {bulletPoints.length > 0 && (
-        <ul className="list-inside list-disc">
+        <ul className={`list-inside list-disc ${mutedBullets ? "text-foreground/85 dark:text-foreground/80" : ""}`}>
           {bulletPoints
             .filter(point => typeof point !== "string" || point.trim() !== "")
             .map((point, index) => (

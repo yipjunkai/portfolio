@@ -200,6 +200,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
             description={experience.description}
             descriptionClassName={experience.descriptionClassName}
             bulletPoints={experience.bulletPoints}
+            mutedBullets
             backgroundGraphic={<TechPattern variant={experience.patternVariant} />}
             techStack={experience.techStack}
             techSectionLabels={{
@@ -227,7 +228,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
               title={research.title}
               description={research.description}
             >
-              <p className="line-clamp-3 text-justify text-pretty whitespace-pre-wrap italic">
+              <p className="line-clamp-3 text-justify text-pretty whitespace-pre-wrap text-foreground/85 italic dark:text-foreground/80">
                 <span className="mr-4 uppercase">{tUI("labels.abstract")}</span>
                 <span>{research.abstract}</span>
               </p>
