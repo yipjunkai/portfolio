@@ -167,9 +167,9 @@
           "company": "Kipo AI",
           "location": "San Francisco",
           "position": "Software Engineering Intern",
-          "description": "I started before launch and built much of the web app and its backend as the product grew to about 1,000 active users. The app indexed more than 2 million components.",
-          "bullet1": "Rewrote authentication and session handling to support OAuth and the enterprise rollout. Added end-to-end tests for the sign-in flow across browsers.",
-          "bullet2": "Rebuilt the real-time backend on Temporal to replace a mix of WebSockets, server-sent events and in-process state. Separated chat from search so the two could evolve independently.",
+          "description": "Joined Kipo AI while it was still in stealth. Worked full-stack across the web app and backend, helping scale the product to thousands of active users.",
+          "bullet1": "Rebuilt the real-time backend on Temporal to replace a mix of WebSockets, server-sent events and in-process state. Separated chat from search so the two could evolve independently.",
+          "bullet2": "Rewrote authentication and session handling to support OAuth and the enterprise rollout. Added end-to-end tests for the sign-in flow across browsers.",
           "bullet3": "Rebuilt the deployment pipeline and test suite. Used unit, end-to-end and fuzz tests to find and fix existing bugs, with front-end tests running through the accessibility layer."
         },
         "dsbj": {
