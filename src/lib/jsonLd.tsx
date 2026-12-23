@@ -2,6 +2,7 @@ import { siteConfig } from "@/config";
 import { getPathname } from "@/i18n/navigation";
 import { routing, type Locale, type StaticPathname } from "@/i18n/routing";
 import type { BlogPosting, Person, WebSite, WithContext } from "schema-dts";
+import { openGraphImage } from "./socialImages";
 
 const PERSON_ID = `${siteConfig.url}/#person`;
 const WEBSITE_ID = `${siteConfig.url}/#website`;
@@ -30,7 +31,7 @@ export function getPersonJsonLd({
     description,
     url: absoluteUrl("/", locale),
     email: `mailto:${siteConfig.email}`,
-    image: new URL("/opengraph-image.png", siteConfig.url).toString(),
+    image: new URL(openGraphImage.url, siteConfig.url).toString(),
     sameAs: [siteConfig.links.linkedin, siteConfig.links.github],
     knowsLanguage: [...routing.locales]
   };

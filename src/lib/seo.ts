@@ -1,6 +1,7 @@
 import { siteConfig } from "@/config";
 import { getPathname } from "@/i18n/navigation";
 import { routing, type Locale } from "@/i18n/routing";
+import { openGraphImage, twitterImage } from "./socialImages";
 import type { Metadata } from "next";
 
 /** A next-intl href: a bare pathname key, or an object form with params for dynamic routes. */
@@ -70,13 +71,13 @@ export function getPageMetadata({
       locale: toOpenGraphLocale(locale),
       alternateLocale: routing.locales.filter(currentLocale => currentLocale !== locale).map(toOpenGraphLocale),
       type: "website",
-      images: [{ url: "/opengraph-image.png" }]
+      images: [openGraphImage]
     },
     twitter: {
       card: "summary_large_image",
       title: fullTitle,
       description,
-      images: ["/twitter-image.png"]
+      images: [twitterImage]
     }
   };
 }
