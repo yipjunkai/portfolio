@@ -3,9 +3,21 @@
 import { useEffect, useRef } from "react";
 import { useTheme } from "next-themes";
 
-const PLACEHOLDER_POEMS = [
+const GUTTER_POEMS = [
   [
-    ["Lorem ipsum dolor sit amet", "sed do", "eiusmod tempor ut labore", "et dolore magna aliqua"],
+    [
+      "You have no enemies, you say?",
+      "Alas! my friend, the boast is poor;",
+      "He who has mingled in the fray",
+      "Of duty, that the brave endure,",
+      "Must have made foes! If you have none,",
+      "Small is the work that you have done.",
+      "You've hit no traitor on the hip,",
+      "You've dashed no cup from perjured lip,",
+      "You've never turned the wrong to right,",
+      "You've been a coward in the fight.",
+      "Charles Mackay"
+    ],
     ["Ut enim ad minim", "veniam quis nostrud", "ex ea commodo"],
     ["Duis aute irure dolor", "in voluptate velit", "esse", "cillum dolore", "eu fugiat nulla pariatur"],
     ["Excepteur sint occaecat", "sunt in culpa"],
@@ -66,8 +78,8 @@ function layoutGlyphs(width: number, height: number, left: number, right: number
   let wordId = 0;
 
   for (const { start, end, alignRight, poems } of [
-    { start: 0, end: left, alignRight: false, poems: PLACEHOLDER_POEMS[0] },
-    { start: right, end: width, alignRight: true, poems: PLACEHOLDER_POEMS[1] }
+    { start: 0, end: left, alignRight: false, poems: GUTTER_POEMS[0] },
+    { start: right, end: width, alignRight: true, poems: GUTTER_POEMS[1] }
   ]) {
     const columns = Math.floor((end - start - 2 * EDGE_INSET) / LETTER_STEP) + 1;
     let y = LINE_STEP;
