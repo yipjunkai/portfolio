@@ -1,55 +1,24 @@
 "use client";
 
-import { motion, useAnimation } from "motion/react";
-import type { HTMLAttributes } from "react";
-import { forwardRef, useCallback, useImperativeHandle, useRef } from "react";
+import { motion } from "motion/react";
+import { forwardRef, type HTMLAttributes } from "react";
 import { cn } from "@/components/lib/utils";
-
-export interface SendIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+import { useIconAnimation, type AnimatedIconHandle } from "./use-icon-animation";
 
 interface SendIconProps extends HTMLAttributes<HTMLDivElement> {
   size?: number;
 }
 
-const SendIcon = forwardRef<SendIconHandle, SendIconProps>(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
-  const controls = useAnimation();
-  const isControlledRef = useRef(false);
-
-  useImperativeHandle(ref, () => {
-    isControlledRef.current = true;
-    return {
-      startAnimation: () => controls.start("animate"),
-      stopAnimation: () => controls.start("normal")
-    };
-  });
-
-  const handleMouseEnter = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseEnter?.(e);
-      } else {
-        controls.start("animate");
-      }
-    },
-    [controls, onMouseEnter]
-  );
-
-  const handleMouseLeave = useCallback(
-    (e: React.MouseEvent<HTMLDivElement>) => {
-      if (isControlledRef.current) {
-        onMouseLeave?.(e);
-      } else {
-        controls.start("normal");
-      }
-    },
-    [controls, onMouseLeave]
-  );
+const SendIcon = forwardRef<AnimatedIconHandle, SendIconProps>(({ onMouseEnter, onMouseLeave, className, size = 28, ...props }, ref) => {
+  const { controls, startAnimation, stopAnimation } = useIconAnimation(ref);
 
   return (
-    <div className={cn(className)} onMouseEnter={handleMouseEnter} onMouseLeave={handleMouseLeave} {...props}>
+    <div
+      className={cn(className)}
+      onMouseEnter={ref ? onMouseEnter : startAnimation}
+      onMouseLeave={ref ? onMouseLeave : stopAnimation}
+      {...props}
+    >
       <svg
         className="overflow-visible"
         fill="none"

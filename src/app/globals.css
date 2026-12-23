@@ -210,9 +210,14 @@
   }
 
   * {
-    scroll-behavior: smooth;
     scrollbar-width: thin;
     scrollbar-color: var(--scrollbar-color) transparent;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    * {
+      scroll-behavior: smooth;
+    }
   }
 
   *::-webkit-scrollbar {

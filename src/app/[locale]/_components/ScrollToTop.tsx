@@ -11,7 +11,7 @@ export default function ScrollToTop() {
     if (!mainRef.current) {
       mainRef.current = document.querySelector("main");
     }
-    mainRef.current?.scrollTo({ top: 0, behavior: "smooth" });
+    mainRef.current?.scrollTo({ top: 0 });
   }, [pathname]);
 
   return null;

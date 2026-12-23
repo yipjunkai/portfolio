@@ -34,15 +34,15 @@ export default function MobileTopNav(props: { sections: Sections[] }) {
       >
         <div className="space-y-2">
           <span
-            className={`block h-1 w-6 origin-center rounded-full bg-neutral-500 transition-transform ease-in-out md:w-8 ${isOpen ? "translate-y-1.5 rotate-45" : ""}`}
+            className={`block h-1 w-6 origin-center rounded-full bg-neutral-500 transition-transform ease-in-out motion-reduce:transition-none md:w-8 ${isOpen ? "translate-y-1.5 rotate-45" : ""}`}
           ></span>
           <span
-            className={`block h-1 w-4 origin-center rounded-full bg-linear-to-r from-grad-1 to-grad-2 transition-transform ease-in-out md:w-6 ${isOpen ? "w-6 -translate-y-1.5 -rotate-45 md:w-8" : ""}`}
+            className={`block h-1 w-4 origin-center rounded-full bg-linear-to-r from-grad-1 to-grad-2 transition-transform ease-in-out motion-reduce:transition-none md:w-6 ${isOpen ? "w-6 -translate-y-1.5 -rotate-45 md:w-8" : ""}`}
           ></span>
         </div>
       </button>
       <div
-        className={`absolute top-0 left-0 z-40 h-svh w-full overflow-y-auto bg-background transition-all duration-500 lg:hidden ${
+        className={`absolute top-0 left-0 z-40 h-svh w-full overflow-y-auto bg-background transition-all duration-500 motion-reduce:transition-none lg:hidden ${
           isOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
         } flex flex-col gap-6 py-16 *:mx-12 md:gap-8`}
         style={{
@@ -50,7 +50,7 @@ export default function MobileTopNav(props: { sections: Sections[] }) {
         }}
       >
         {flatRoutes.map((route, index) => {
-          const className = `flex flex-row items-center justify-between rounded-md text-4xl capitalize transition-all duration-150 ease-in focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:text-5xl ${
+          const className = `flex flex-row items-center justify-between rounded-md text-4xl capitalize transition-all duration-150 ease-in focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:text-5xl ${
             isOpen ? "opacity-100" : "opacity-0 delay-0!"
           }`;
           const style = { transitionDelay: `${index * 0.1 + 0.4}s` };
@@ -81,13 +81,13 @@ export default function MobileTopNav(props: { sections: Sections[] }) {
         })}
         <div className="mt-auto flex flex-row items-center justify-between">
           <ThemeChanger
-            className={`transition-all duration-150 ease-in ${isOpen ? "opacity-100" : "opacity-0 delay-0!"}`}
+            className={`transition-all duration-150 ease-in motion-reduce:transition-none ${isOpen ? "opacity-100" : "opacity-0 delay-0!"}`}
             style={{
               transitionDelay: `${flatRoutes.length * 0.1 + 0.4}s`
             }}
           />
           <LanguageChanger
-            className={`transition-all duration-150 ease-in ${isOpen ? "opacity-100" : "opacity-0 delay-0!"}`}
+            className={`transition-all duration-150 ease-in motion-reduce:transition-none ${isOpen ? "opacity-100" : "opacity-0 delay-0!"}`}
             style={{
               transitionDelay: `${flatRoutes.length * 0.1 + 0.4}s`
             }}

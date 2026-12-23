@@ -1,14 +1,9 @@
 "use client";
 
 import * as React from "react";
-import { useReducedMotion } from "motion/react";
 import { cn } from "@/components/lib/utils";
 import { Button } from "@/components/ui/button";
-
-export interface AnimatedIconHandle {
-  startAnimation: () => void;
-  stopAnimation: () => void;
-}
+import type { AnimatedIconHandle } from "./use-icon-animation";
 
 type AnimatedIcon = React.ForwardRefExoticComponent<{ size?: number; className?: string } & React.RefAttributes<AnimatedIconHandle>>;
 
@@ -22,12 +17,6 @@ interface AnimatedIconButtonProps extends React.ComponentProps<typeof Button> {
 export const AnimatedIconButton = React.forwardRef<HTMLButtonElement, AnimatedIconButtonProps>(
   ({ icon: Icon, iconSize = 24, label, className, onMouseEnter, onMouseLeave, ...props }, ref) => {
     const iconRef = React.useRef<AnimatedIconHandle>(null);
-    const reduceMotion = useReducedMotion();
-
-    const play = () => {
-      if (!reduceMotion) iconRef.current?.startAnimation();
-    };
-    const stop = () => iconRef.current?.stopAnimation();
 
     return (
       <Button
@@ -35,11 +24,11 @@ export const AnimatedIconButton = React.forwardRef<HTMLButtonElement, AnimatedIc
         // The icon wrapper bypasses Button's SVG selectors; size and raise the wrapper directly.
         className={cn("[&_svg]:size-6! [&>*]:z-10", className)}
         onMouseEnter={e => {
-          play();
+          iconRef.current?.startAnimation();
           onMouseEnter?.(e);
         }}
         onMouseLeave={e => {
-          stop();
+          iconRef.current?.stopAnimation();
           onMouseLeave?.(e);
         }}
         {...props}

@@ -101,7 +101,7 @@ export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDi
 
       <div
         className={cn(
-          "absolute size-9 rounded-full bg-white transition-all duration-300 md:size-8 lg:size-6",
+          "absolute size-9 rounded-full bg-white transition-all duration-300 motion-reduce:transition-none md:size-8 lg:size-6",
           mounted ? "opacity-100" : "opacity-0",
           !mounted || resolvedTheme === "dark" ? "translate-x-0.5" : "translate-x-12.5 md:translate-x-11.5 lg:translate-x-8.5"
         )}

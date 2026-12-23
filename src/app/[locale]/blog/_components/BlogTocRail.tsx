@@ -96,7 +96,7 @@ export default function BlogTocRail({ headings, labels }: { headings: TocEntry[]
     event.preventDefault();
     const el = document.getElementById(slug);
     if (!el) return;
-    el.scrollIntoView({ behavior: "smooth", block: "start" });
+    el.scrollIntoView({ block: "start" });
     history.replaceState(null, "", `#${slug}`);
     setActiveSlug(slug);
   };

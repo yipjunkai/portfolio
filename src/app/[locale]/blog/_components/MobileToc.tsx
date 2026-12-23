@@ -9,7 +9,7 @@ export default function MobileToc({ headings, label }: { headings: TocEntry[]; l
     <details className="group rounded-lg border border-neutral-300 lg:hidden dark:border-neutral-700">
       <summary className="flex cursor-pointer items-center justify-between px-4 py-3 text-sm font-semibold text-neutral-700 dark:text-neutral-300">
         {label}
-        <ChevronDownIcon className="size-4 transition-transform group-open:rotate-180" />
+        <ChevronDownIcon className="size-4 group-open:rotate-180 motion-safe:transition-transform" />
       </summary>
       <ul className="flex flex-col gap-0.5 border-t border-neutral-200 px-4 py-3 dark:border-neutral-800">
         {headings.map(heading => (
