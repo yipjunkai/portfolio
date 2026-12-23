@@ -136,7 +136,7 @@
       "greeting": "嗨，我是",
       "name": "俊凯",
       "location": "新加坡与美国",
-      "aboutMe": "我是一名全栈开发者，业余时间会用 Rust 做项目。",
+      "aboutMe": "我是一名全栈开发者，业余时间会用 Rust 做项目。目前在纽约，对旧金山和新加坡也很熟悉。我喜欢认识新朋友、听听新点子，欢迎来聊！",
       "evidence": {
         "pyvolr": {
           "label": "pyvolr",
