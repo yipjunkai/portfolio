@@ -32,13 +32,28 @@ test("navigation and language switching preserve the current page", async ({ pag
 });
 
 test("resume dialog renders and downloads the PDF", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "dark" });
+  const { promise: resumeReady, resolve: releaseResume } = Promise.withResolvers<void>();
+  await page.route(siteConfig.resume.url, async route => {
+    await resumeReady;
+    await route.fulfill({ contentType: "application/pdf", body: resume });
+  });
   await page.goto("/");
   const trigger = page.getByRole("button", { name: "View resume" });
   await trigger.click();
 
   const dialog = page.getByRole("dialog", { name: "Here's my resume" });
   await expect(dialog).toBeVisible();
+  const status = dialog.getByRole("status");
+  const preview = dialog.locator("[aria-busy] > div");
+  await expect(status).toHaveText("Loading resume...");
+  await expect(preview).toHaveCSS("opacity", "0");
+  const loadingHeight = await dialog.evaluate(element => element.getBoundingClientRect().height);
+  releaseResume();
   await expect(dialog.locator(".react-pdf__Page__canvas")).toBeVisible();
+  await expect(status).toBeEmpty();
+  await expect(preview).toHaveCSS("opacity", "1");
+  expect(await dialog.evaluate(element => element.getBoundingClientRect().height)).toBeCloseTo(loadingHeight);
   const downloadPromise = page.waitForEvent("download");
   await dialog.getByRole("button", { name: "Download" }).click();
   const download = await downloadPromise;
@@ -59,6 +74,7 @@ test("resume dialog stays open when the PDF cannot be loaded", async ({ page }) 
 
   const dialog = page.getByRole("dialog", { name: "Here's my resume" });
   await expect(dialog.getByText("The resume could not be loaded.")).toBeVisible();
+  await expect(dialog.getByRole("status")).toBeEmpty();
   await expect(dialog.getByRole("button", { name: "Download" })).toBeEnabled();
 
   await page.keyboard.press("Escape");

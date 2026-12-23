@@ -3,15 +3,18 @@
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { useTranslations } from "next-intl";
 import dynamic from "next/dynamic";
-import { useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Button } from "./button";
 import { ArrowDownTrayIcon } from "@heroicons/react/24/solid";
 
-// Keep dialog chrome interactive while the client-only pdfjs viewer loads.
-const PdfViewer = dynamic(() => import("./pdf-viewer"), {
-  ssr: false,
-  loading: () => <div className="h-[60vh] animate-pulse border bg-muted motion-reduce:animate-none" />
-});
+const loadPdfViewer = () => import("./pdf-viewer");
+const PdfViewer = dynamic(loadPdfViewer, { ssr: false });
+const LOADING_DELAY_MS = 300;
+
+export function preloadPdfViewer() {
+  // Let the normal import path handle a failure when the dialog opens.
+  void loadPdfViewer().catch(() => undefined);
+}
 
 export interface PDFDialogContentProps {
   url: string;
@@ -24,6 +27,15 @@ export default function PDFDialogContent({ url, downloadName, title, description
   const t = useTranslations("common");
   const [downloadFailed, setDownloadFailed] = useState(false);
   const [downloading, setDownloading] = useState(false);
+  const [previewPending, setPreviewPending] = useState(Boolean(url));
+  const [showLoading, setShowLoading] = useState(false);
+  const settlePreview = useCallback(() => setPreviewPending(false), []);
+
+  useEffect(() => {
+    if (!previewPending) return;
+    const timeout = window.setTimeout(() => setShowLoading(true), LOADING_DELAY_MS);
+    return () => window.clearTimeout(timeout);
+  }, [previewPending]);
 
   // Browsers ignore cross-origin download names; fetch the Blob before triggering the download.
   const downloadPDF = async () => {
@@ -49,17 +61,26 @@ export default function PDFDialogContent({ url, downloadName, title, description
     }
   };
 
-  // The viewer sizes pages from this container; content-driven width would collapse the dialog.
   return (
-    <DialogContent className="top-0 left-0 flex h-svh w-full max-w-full translate-0 flex-col rounded-none p-4 sm:top-[50%] sm:left-[50%] sm:h-auto sm:w-full sm:max-w-5xl sm:translate-[-50%] sm:rounded-lg sm:p-6">
-      <DialogHeader>
+    <DialogContent className="top-0 left-0 flex h-svh w-full max-w-full translate-0 flex-col rounded-none p-4 sm:top-[50%] sm:left-[50%] sm:h-[90svh] sm:w-full sm:max-w-5xl sm:translate-[-50%] sm:rounded-lg sm:p-6">
+      <DialogHeader className="shrink-0">
         <DialogTitle>{title}</DialogTitle>
         <DialogDescription>{description}</DialogDescription>
       </DialogHeader>
 
-      <PdfViewer url={url} loadingLabel={t("home.cvDialog.loading")} errorLabel={t("home.cvDialog.loadError")} />
+      <div className="relative flex min-h-0 flex-1 flex-col">
+        <div aria-busy={previewPending} className="min-h-0 flex-1 overflow-auto border">
+          {/* Keep the page mounted for measurement without exposing its blank paper before the first canvas is ready. */}
+          <div inert={previewPending} className={previewPending ? "opacity-0" : undefined}>
+            <PdfViewer url={url} errorLabel={t("home.cvDialog.loadError")} onPreviewSettled={settlePreview} />
+          </div>
+        </div>
+        <p role="status" className="pointer-events-none absolute inset-x-0 top-0 p-8 text-center text-sm text-muted-foreground">
+          {previewPending && showLoading ? t("home.cvDialog.loading") : null}
+        </p>
+      </div>
 
-      <DialogFooter className="sm:items-center">
+      <DialogFooter className="shrink-0 sm:items-center">
         {downloadFailed && (
           <p role="alert" className="text-sm text-muted-foreground sm:mr-auto">
             {t("home.cvDialog.downloadError")}
