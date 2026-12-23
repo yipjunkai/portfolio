@@ -139,19 +139,19 @@
       "evidence": {
         "pyvolr": {
           "label": "pyvolr",
-          "claim": "~2x faster than the next-fastest library at 1M implied-vol solves -- and the only one still exact at option prices of 1e-215, where the others return wrong constants without erroring."
+          "claim": "Fastest implementation of the Black-Scholes-Merton implied-volatility solver at 1M solves (Benchmarked July 2026), beating fast-vollib’s CPU backend by nearly 2×."
         },
         "secretsSpotter": {
           "label": "secrets-spotter",
-          "claim": "Finds leaked credentials in files, web pages and live network traffic. The CLI and browser extension share a Rust engine with more than 60 detection patterns."
+          "claim": "Browser extension to find leaked credentials in web pages and live network traffic, written with a rust core."
         },
         "oceanfront": {
           "label": "Oceanfront Hardware",
-          "claim": "I built this online shop for trade customers and have run it on my own since it went live in 2023. One search rebuild took query latency from 700 ms to 20 ms."
+          "claim": "E-commerce site for a hardware SME in Singapore. I’ve managed the site and advised the business since 2023."
         },
         "ai4x": {
           "label": "AI4X 2025",
-          "claim": "We tested a method that let physics-informed neural networks estimate uncertainty in their predictions while maintaining their accuracy."
+          "claim": "Research abstract on quantifying uncertainties in PINNs via deep evidential regression."
         }
       }
     },
