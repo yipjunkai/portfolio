@@ -135,7 +135,7 @@
       "greeting": "Hey, I'm ",
       "name": "Jun Kai",
       "location": "Singapore & US",
-      "aboutMe": "I like finding out whether ‘that can’t be done’ is actually true. I’m a full-stack developer, and I write Rust in my spare time.",
+      "aboutMe": "I’m a full-stack developer that writes rust projects in my spare time.",
       "evidence": {
         "pyvolr": {
           "label": "pyvolr",

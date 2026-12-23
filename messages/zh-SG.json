@@ -135,7 +135,7 @@
       "greeting": "嗨，我是",
       "name": "俊凯",
       "location": "新加坡与美国",
-      "aboutMe": "听到有人说「这做不到」，我总想试试看。我做全栈开发，业余也写 Rust。",
+      "aboutMe": "我是一名全栈开发者，业余时间会用 Rust 做项目。",
       "evidence": {
         "pyvolr": {
           "label": "pyvolr",
