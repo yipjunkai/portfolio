@@ -101,7 +101,8 @@
     },
     "blog": {
       "title": "Blog",
-      "subtitle": "I write about what I build and what I learn from it.",
+      "subtitle": "But true Expression, like th' unchanging Sun,\nClears, and improves whate'er it shines upon,\nIt gilds all objects, but it alters none.",
+      "subtitleAttribution": "- Alexander Pope, An Essay on Criticism (1711)",
       "empty": "No posts yet.",
       "readingTime": "{minutes} min read",
       "backToBlog": "Back to blog",

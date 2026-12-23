@@ -32,7 +32,10 @@ export default async function Blog({ params }: { params: Promise<{ locale: strin
     <div className="space-y-8">
       <header className="space-y-2">
         <h1 className="text-4xl font-bold">{t("title")}</h1>
-        <p className="text-pretty text-muted-foreground">{t("subtitle")}</p>
+        <figure lang="en" className="text-muted-foreground">
+          <blockquote className="whitespace-pre-line italic">{t("subtitle")}</blockquote>
+          <figcaption>{t("subtitleAttribution")}</figcaption>
+        </figure>
       </header>
 
       {activeCategories.length === 0 ? (
