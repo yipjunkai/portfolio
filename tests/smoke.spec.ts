@@ -83,3 +83,43 @@ test("mobile menu navigates and changes the theme", async ({ page }) => {
   await expect(menu).toHaveAttribute("aria-expanded", "false");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projects");
 });
+
+test("gutter poems stay outside the content and remain static with reduced motion", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 800 });
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });
+  await page.goto("/");
+
+  const canvas = page.locator("canvas[aria-hidden='true']");
+  await expect(canvas).toHaveCSS("pointer-events", "none");
+  await expect
+    .poll(() =>
+      canvas.evaluate(element => {
+        const layer = element as HTMLCanvasElement;
+        const context = layer.getContext("2d");
+        const shell = document.getElementById("portfolio-shell")?.getBoundingClientRect();
+        if (!context || !shell || layer.width === 1) return null;
+
+        const scale = layer.width / layer.clientWidth;
+        const left = Math.round(shell.left * scale);
+        const right = Math.round(shell.right * scale);
+        const hasInk = (start: number, end: number) =>
+          context.getImageData(start, 0, end - start, layer.height).data.some((value, index) => index % 4 === 3 && value > 0);
+
+        return [hasInk(0, left), hasInk(left, right), hasInk(right, layer.width)];
+      })
+    )
+    .toEqual([true, false, true]);
+
+  const staticFrame = await canvas.evaluate(element => (element as HTMLCanvasElement).toDataURL());
+  await page.mouse.click(30, 120);
+  const afterClick = await canvas.evaluate(
+    element =>
+      new Promise<string>(resolve =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve((element as HTMLCanvasElement).toDataURL())))
+      )
+  );
+  expect(afterClick).toBe(staticFrame);
+
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await expect(canvas).toHaveAttribute("width", "1");
+});

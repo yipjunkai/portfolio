@@ -4,6 +4,7 @@ import { Geist, Geist_Mono, Noto_Sans_SC } from "next/font/google";
 import MobileTopNav from "./_components/MobileTopNav";
 import ScrollToTop from "./_components/ScrollToTop";
 import ContentEngagementTracker from "./_components/ContentEngagementTracker";
+import GutterField from "./_components/GutterField";
 import { buildNavSections } from "./_components/navSections";
 import "../globals.css";
 import { NextIntlClientProvider } from "next-intl";
@@ -97,7 +98,11 @@ export default async function RootLayout({
           */}
           <ThemeProvider disableTransitionOnChange>
             <div className="fixed left-1/2 -z-10 hidden h-screen w-1/2 bg-gray-50 lg:block dark:bg-[#131313]"></div>
-            <div className="absolute left-1/2 z-10 mx-auto flex h-svh w-full max-w-7xl -translate-x-1/2 flex-col lg:flex-row *:lg:h-full">
+            <GutterField />
+            <div
+              id="portfolio-shell"
+              className="absolute left-1/2 z-10 mx-auto flex h-svh w-full max-w-7xl -translate-x-1/2 flex-col lg:flex-row *:lg:h-full"
+            >
               {sidebar}
               <MobileTopNav sections={sections} />
               <main className="grow overflow-y-auto bg-gray-50 *:mx-auto *:mt-12 *:w-full *:max-w-[900px] *:px-8 *:pb-24 *:md:px-6 *:lg:mt-24 dark:bg-[#131313]">
