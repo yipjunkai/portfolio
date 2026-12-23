@@ -56,6 +56,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
   }[] = [
     {
       company: t("jobs.tetrix.company"),
+      companyUrl: "https://www.tetrix.co",
       location: t("jobs.tetrix.location"),
       position: t("jobs.tetrix.position"),
       startDate: new Date(2026, 9, 1), // Oct 2026 (Month is 0-indexed)
@@ -67,7 +68,6 @@ export default async function Experience({ params }: { params: Promise<{ locale:
     },
     {
       company: t("jobs.kipo.company"),
-      companyUrl: "https://kipo.ai",
       location: t("jobs.kipo.location"),
       position: t("jobs.kipo.position"),
       startDate: new Date(2025, 5, 1), // Jun 2025 (Month is 0-indexed)
