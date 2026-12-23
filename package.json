@@ -27,7 +27,7 @@
     "github-slugger": "^2.0.0",
     "gray-matter": "^4.0.3",
     "lucide-react": "^1.72.0",
-    "motion": "^14.14.0",
+    "motion": "^15.0.3",
     "next": "^16.5.2",
     "next-intl": "^4.16.2",
     "next-mdx-remote-client": "^3.0.0",
