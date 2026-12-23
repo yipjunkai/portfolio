@@ -84,6 +84,25 @@ test("mobile menu navigates and changes the theme", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projects");
 });
 
+test("theme switching reveals the new theme and skips the animation with reduced motion", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light", reducedMotion: "no-preference" });
+  await page.goto("/");
+
+  const root = page.locator("html");
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await page.getByRole("button", { name: "Change theme to dark" }).press("Enter");
+  await expect
+    .poll(() => root.evaluate(element => getComputedStyle(element, "::view-transition-new(root)").animationName))
+    .toBe("theme-reveal");
+  await expect(root).toHaveAttribute("data-theme", "dark");
+  await expect(root).not.toHaveAttribute("data-theme-reveal");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.getByRole("button", { name: "Change theme to light" }).click();
+  await expect(root).toHaveAttribute("data-theme", "light");
+  await expect(root).not.toHaveAttribute("data-theme-reveal");
+});
+
 test("gutter poems stay outside the content and remain static with reduced motion", async ({ page }) => {
   await page.setViewportSize({ width: 1440, height: 800 });
   await page.emulateMedia({ colorScheme: "light", reducedMotion: "reduce" });

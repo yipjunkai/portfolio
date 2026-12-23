@@ -5,6 +5,17 @@ import { MoonIcon, SunIcon } from "@heroicons/react/24/solid";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
 import { HTMLAttributes, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
+
+let activeReveal: ViewTransition | undefined;
+
+function clearReveal(root: HTMLElement) {
+  root.removeAttribute("data-theme-reveal");
+  root.style.removeProperty("--theme-reveal-x");
+  root.style.removeProperty("--theme-reveal-y");
+  root.style.removeProperty("--theme-reveal-radius");
+  activeReveal = undefined;
+}
 
 export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDivElement>) {
   const { resolvedTheme, setTheme } = useTheme();
@@ -20,6 +31,41 @@ export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDi
       });
     });
   }, []);
+
+  function changeTheme(theme: string, button: HTMLButtonElement) {
+    const root = document.documentElement;
+    if (activeReveal) {
+      activeReveal.skipTransition();
+      clearReveal(root);
+    }
+
+    if (theme === resolvedTheme || !document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setTheme(theme);
+      return;
+    }
+
+    const bounds = button.getBoundingClientRect();
+    const x = bounds.left + bounds.width / 2;
+    const y = bounds.top + bounds.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    root.setAttribute("data-theme-reveal", "");
+    root.style.setProperty("--theme-reveal-x", `${x}px`);
+    root.style.setProperty("--theme-reveal-y", `${y}px`);
+    root.style.setProperty("--theme-reveal-radius", `${radius}px`);
+
+    const transition = document.startViewTransition(() => {
+      if (activeReveal !== transition) return;
+      // The new snapshot must capture the applied theme, not a pending React update.
+      flushSync(() => setTheme(theme));
+    });
+    activeReveal = transition;
+
+    const finish = () => {
+      if (activeReveal === transition) clearReveal(root);
+    };
+    void transition.finished.then(finish, finish);
+  }
 
   const buttons = [
     {
@@ -45,7 +91,7 @@ export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDi
       {buttons.map(button => (
         <button
           key={button.theme}
-          onClick={() => setTheme(button.theme)}
+          onClick={event => changeTheme(button.theme, event.currentTarget)}
           className={`z-20 rounded-full p-1 transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none ${mounted && resolvedTheme === button.theme ? "text-purple-600" : ""}`}
           aria-label={t("aria.changeTheme", { theme: button.themeName })}
         >
