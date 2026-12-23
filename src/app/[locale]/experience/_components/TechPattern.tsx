@@ -285,11 +285,9 @@ function ShieldPattern() {
 export default function TechPattern({ variant }: TechPatternProps) {
   return (
     <div
-      className={
-        variant === "books"
-          ? "pointer-events-none absolute -top-4 right-0 opacity-10 md:top-1/2 md:-translate-y-1/2 md:opacity-15 dark:opacity-10 md:dark:opacity-15"
-          : "pointer-events-none absolute -top-4 right-0 opacity-20 md:top-1/2 md:-translate-y-1/2 dark:opacity-15"
-      }
+      className={`pointer-events-none absolute -top-4 right-0 mask-[linear-gradient(to_bottom_left,black,transparent_70%)] opacity-18 md:top-1/2 md:-translate-y-1/2 md:mask-none md:dark:opacity-15 ${
+        variant === "books" ? "md:opacity-15" : "md:opacity-20"
+      }`}
       aria-hidden="true"
     >
       {variant === "circuit" && <CircuitPattern />}

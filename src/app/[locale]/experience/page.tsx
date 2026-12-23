@@ -238,7 +238,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
               )}
               <div className="flex flex-wrap gap-2 lg:gap-4">
                 {research.topics.map(topic => (
-                  <Badge key={topic} variant="default">
+                  <Badge key={topic} variant="default" className="cursor-default">
                     {topic}
                   </Badge>
                 ))}

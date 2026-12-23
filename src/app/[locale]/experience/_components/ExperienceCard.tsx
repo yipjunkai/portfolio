@@ -85,7 +85,11 @@ export default function Card({
                   <div key={section} className="flex flex-wrap items-center gap-2 lg:gap-4">
                     <span className="w-24 shrink-0 text-sm font-semibold text-muted-foreground">{`${techSectionLabels[section]}:`}</span>
                     {grouped[section]!.map(tech => (
-                      <Badge key={tech.name} variant={tech.section as VariantProps<typeof badgeVariants>["variant"]}>
+                      <Badge
+                        key={tech.name}
+                        variant={tech.section as VariantProps<typeof badgeVariants>["variant"]}
+                        className="cursor-default"
+                      >
                         {tech.name}
                       </Badge>
                     ))}
