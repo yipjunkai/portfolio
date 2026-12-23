@@ -64,7 +64,7 @@
       },
       "emailDialog": {
         "title": "Get in touch",
-        "description": "Whichever is easier.",
+        "description": "Open your email app or copy my address.",
         "openEmailClient": "Open email client",
         "copyEmail": "Copy email address",
         "orCopyEmail": "or copy the address"

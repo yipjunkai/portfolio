@@ -64,7 +64,7 @@
       },
       "emailDialog": {
         "title": "与我联系",
-        "description": "哪个方便用哪个。",
+        "description": "打开邮件应用，或复制我的邮箱地址。",
         "openEmailClient": "打开邮件客户端",
         "copyEmail": "复制邮箱地址",
         "orCopyEmail": "或复制地址"
