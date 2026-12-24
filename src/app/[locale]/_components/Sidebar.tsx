@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
+import EmailMeDialog from "./EmailMeDialog";
 import ThemeChanger from "./ThemeChanger";
 import LanguageChanger from "./LanguageChanger";
 import { ExternalLinkIcon } from "lucide-react";
@@ -24,6 +25,7 @@ export default function Sidebar(props: { sections: Sections[] }) {
             <p className="text-xs font-bold text-neutral-600 uppercase dark:text-neutral-400">{section.name}</p>
             <div className="flex flex-col gap-2 py-2">
               {section.routes.map(route => {
+                const opensEmailDialog = route.external && route.sidebarDialog === "email";
                 const className = `group -ml-2 flex flex-row items-center justify-start gap-4 rounded-md p-2 capitalize transition-all duration-200 *:transition-all *:duration-200 hover:bg-gray-300 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none dark:hover:bg-neutral-800 ${
                   !route.external && pathname === route.href ? "bg-gray-300 dark:bg-neutral-800" : ""
                 }`;
@@ -31,9 +33,19 @@ export default function Sidebar(props: { sections: Sections[] }) {
                   <>
                     {route.icon}
                     <span className="text-neutral-800 dark:text-neutral-200 dark:group-hover:text-white">{route.name}</span>
-                    {route.external && <ExternalLinkIcon className="ml-auto size-4" />}
+                    {route.external && !opensEmailDialog && <ExternalLinkIcon className="ml-auto size-4" />}
                   </>
                 );
+
+                if (opensEmailDialog) {
+                  return (
+                    <EmailMeDialog key={route.name}>
+                      <button type="button" className={`${className} cursor-pointer`}>
+                        {children}
+                      </button>
+                    </EmailMeDialog>
+                  );
+                }
 
                 return route.external ? (
                   <a key={route.name} href={route.href} className={className} target="_blank" rel="noopener noreferrer">

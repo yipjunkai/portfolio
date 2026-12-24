@@ -19,6 +19,7 @@ export interface InternalRoute extends BaseRoute {
 export interface ExternalRoute extends BaseRoute {
   href: string;
   external: true;
+  sidebarDialog?: "email";
 }
 
 export type Route = InternalRoute | ExternalRoute;
@@ -49,7 +50,8 @@ export async function buildNavSections(): Promise<Sections[]> {
           name: t("sections.connect.routes.email"),
           href: `mailto:${siteConfig.email}`,
           icon: <EnvelopeIcon className="size-4" />,
-          external: true
+          external: true,
+          sidebarDialog: "email"
         },
         {
           name: t("sections.connect.routes.linkedin"),
