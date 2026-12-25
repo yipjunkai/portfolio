@@ -28,7 +28,7 @@ export async function renderSocialCard({ width, height }: { width: number; heigh
         lineHeight: 1
       }}
     >
-      {/* eslint-disable-next-line @next/next/no-img-element -- ImageResponse renders the SVG directly into the PNG. */}
+      {/* oxlint-disable-next-line nextjs/no-img-element -- ImageResponse renders the SVG directly into the PNG. */}
       <img
         src={`data:image/svg+xml;base64,${rose.toString("base64")}`}
         alt=""

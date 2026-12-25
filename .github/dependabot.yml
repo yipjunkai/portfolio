@@ -13,8 +13,8 @@ updates:
         patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
       radix:
         patterns: ["@radix-ui/*", "radix-ui"]
-      eslint:
-        patterns: ["eslint", "eslint-*", "@eslint/*", "typescript-eslint", "@typescript-eslint/*", "globals"]
+      oxc:
+        patterns: ["tsrs", "oxlint", "oxfmt"]
       tailwind:
         patterns: ["tailwindcss", "@tailwindcss/*", "tailwind", "tw-animate-css"]
       dev-dependencies:
