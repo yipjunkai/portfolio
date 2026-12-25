@@ -1,6 +1,6 @@
 {
   "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["typescript", "nextjs"],
+  "plugins": ["typescript", "nextjs", "unicorn"],
   "jsPlugins": ["eslint-plugin-tailwindcss"],
   "categories": {
     "correctness": "off"
@@ -30,6 +30,8 @@
         "fix": { "imports": "safe-fix", "variables": "off" }
       }
     ],
+    "typescript/consistent-type-imports": ["error", { "disallowTypeAnnotations": false }],
+    "unicorn/prefer-node-protocol": "error",
     "tailwindcss/classnames-order": "warn",
     "tailwindcss/enforces-canonical-classname": "warn",
     "tailwindcss/enforces-negative-arbitrary-values": "warn",

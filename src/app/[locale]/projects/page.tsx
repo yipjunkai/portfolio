@@ -1,5 +1,5 @@
-import { Badge, badgeVariants } from "@/components/ui/badge";
-import { VariantProps } from "class-variance-authority";
+import { Badge, type badgeVariants } from "@/components/ui/badge";
+import type { VariantProps } from "class-variance-authority";
 import LaptopTemplate from "./_components/LaptopTemplate";
 import MobileTemplate from "./_components/MobileTemplate";
 import ExtensionPopupPreview from "./_components/ExtensionPopupPreview";

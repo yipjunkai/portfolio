@@ -1,6 +1,6 @@
-import { Badge, badgeVariants } from "@/components/ui/badge";
-import { VariantProps } from "class-variance-authority";
-import { ReactNode } from "react";
+import { Badge, type badgeVariants } from "@/components/ui/badge";
+import type { VariantProps } from "class-variance-authority";
+import type { ReactNode } from "react";
 
 interface CardProps {
   header: {

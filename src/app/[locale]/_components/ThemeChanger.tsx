@@ -4,7 +4,7 @@ import { cn } from "@/components/lib/utils";
 import { MoonIcon, SunIcon } from "@heroicons/react/24/solid";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { HTMLAttributes, useEffect, useState } from "react";
+import { type HTMLAttributes, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 
 let activeReveal: ViewTransition | undefined;
