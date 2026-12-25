@@ -14,8 +14,8 @@ on:
       - "**/*.md"
 
 jobs:
-  type-check:
-    name: TypeScript Type Checking
+  checks:
+    name: Checks (typecheck, lint, format)
     runs-on: ubuntu-latest
     strategy:
       matrix:
@@ -26,27 +26,8 @@ jobs:
       - name: Type check
         run: pnpm typecheck
 
-  lint:
-    name: Linter Checks
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [26.x]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup-pnpm
       - name: Lint
         run: pnpm lint
-
-  format:
-    name: Formatter Checks
-    runs-on: ubuntu-latest
-    strategy:
-      matrix:
-        node-version: [26.x]
-    steps:
-      - uses: actions/checkout@v7
-      - uses: ./.github/actions/setup-pnpm
       - name: Check formatting
         run: pnpm format:check
 
@@ -56,7 +37,7 @@ jobs:
     strategy:
       matrix:
         node-version: [26.x]
-    needs: [type-check, lint, format]
+    needs: checks
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-pnpm
