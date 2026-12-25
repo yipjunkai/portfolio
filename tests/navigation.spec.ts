@@ -65,6 +65,32 @@ for (const { label, path } of destinations) {
   });
 }
 
+test("the mobile menu keeps focus off the covered page and returns it on Escape", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const menu = page.getByRole("button", { name: "Toggle navigation menu" });
+  const contact = page.getByRole("button", { name: "Email me" });
+  const contactElement = await contact.elementHandle();
+  const projectsLink = page.getByRole("link", { name: "Projects", exact: true });
+  await menu.focus();
+  await projectsLink.evaluate(link => link.focus());
+  await expect(menu).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(contact).toBeFocused();
+
+  await menu.press("Enter");
+  await projectsLink.focus();
+  await contactElement.evaluate(button => button.focus());
+  await expect(projectsLink).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeFocused();
+  await projectsLink.evaluate(link => link.focus());
+  await expect(menu).toBeFocused();
+  await page.keyboard.press("Tab");
+  await expect(contact).toBeFocused();
+});
+
 test.describe("page discovery without JavaScript", () => {
   test.use({ javaScriptEnabled: false });
 
