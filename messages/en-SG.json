@@ -105,13 +105,7 @@
       "subtitleAttribution": "- Alexander Pope, An Essay on Criticism (1711)",
       "empty": "No posts yet.",
       "readingTime": "{minutes} min read",
-      "backToBlog": "Back to blog",
-      "onThisPage": "On this page",
-      "categories": {
-        "guide": "Guides",
-        "experiment": "Experiments",
-        "note": "Notes"
-      }
+      "backToBlog": "Back to blog"
     }
   },
   "content": {

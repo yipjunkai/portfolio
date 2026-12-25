@@ -3,7 +3,7 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { requireLocale } from "@/i18n/locale";
 import { getPageMetadata } from "@/lib/seo";
-import { BLOG_CATEGORIES, formatPostDate, getPostsByCategory } from "@/lib/blog";
+import { formatPostDate, getAllPosts } from "@/lib/blog";
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: requestedLocale } = await params;
@@ -25,8 +25,7 @@ export default async function Blog({ params }: { params: Promise<{ locale: strin
   const locale = requireLocale(requestedLocale);
   const t = await getTranslations("common.blog");
 
-  const grouped = getPostsByCategory();
-  const activeCategories = BLOG_CATEGORIES.filter(category => grouped[category].length > 0);
+  const posts = getAllPosts();
 
   return (
     <div className="space-y-8">
@@ -38,36 +37,24 @@ export default async function Blog({ params }: { params: Promise<{ locale: strin
         </figure>
       </header>
 
-      {activeCategories.length === 0 ? (
-        <div className="rounded-lg border border-dashed border-neutral-300 p-10 text-center dark:border-neutral-700">
-          <p className="text-muted-foreground">{t("empty")}</p>
-        </div>
+      {posts.length === 0 ? (
+        <p className="border-t border-neutral-300 pt-5 text-muted-foreground dark:border-neutral-800">{t("empty")}</p>
       ) : (
-        <div className="space-y-12">
-          {activeCategories.map(category => (
-            <section key={category} aria-label={t(`categories.${category}`)} className="space-y-4">
-              <h2 className="text-xs font-bold text-neutral-600 uppercase dark:text-neutral-400">{t(`categories.${category}`)}</h2>
-              <ul className="flex flex-col gap-6">
-                {grouped[category].map(post => (
-                  <li key={post.slug}>
-                    <article className="group">
-                      <Link href={{ pathname: "/blog/[slug]", params: { slug: post.slug } }} className="block space-y-1">
-                        <div className="flex items-baseline justify-between gap-4">
-                          <h3 className="text-xl font-semibold transition-colors group-hover:text-grad-1">{post.title}</h3>
-                          <time dateTime={post.date} className="shrink-0 text-sm text-muted-foreground">
-                            {formatPostDate(post.date, locale)}
-                          </time>
-                        </div>
-                        {post.description && <p className="text-pretty text-muted-foreground">{post.description}</p>}
-                        <p className="text-sm text-muted-foreground">{t("readingTime", { minutes: post.readingMinutes })}</p>
-                      </Link>
-                    </article>
-                  </li>
-                ))}
-              </ul>
-            </section>
+        <ul className="divide-y divide-neutral-300 border-t border-neutral-300 dark:divide-neutral-800 dark:border-neutral-800">
+          {posts.map(post => (
+            <li key={post.slug} className="space-y-1 py-5">
+              <h2 className="text-xl font-semibold text-balance">
+                <Link href={{ pathname: "/blog/[slug]", params: { slug: post.slug } }} className="underline-offset-4 hover:underline">
+                  {post.title}
+                </Link>
+              </h2>
+              <time dateTime={post.date} className="text-sm text-muted-foreground">
+                {formatPostDate(post.date, locale)}
+              </time>
+              {post.description && <p className="text-pretty text-muted-foreground">{post.description}</p>}
+            </li>
           ))}
-        </div>
+        </ul>
       )}
     </div>
   );

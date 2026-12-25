@@ -1,9 +1,10 @@
 # Blog content
 
-Each post is one `.mdx` file in this directory. The file name (without `.mdx`) becomes the URL slug:
+Keep works in progress outside this directory. To publish, add the finished `.mdx` file here;
+the next site build includes it. The file name (without `.mdx`) becomes the URL slug:
 
 ```
-content/blog/vm-hardening.mdx  ->  /blog/vm-hardening
+content/blog/first-post.mdx  ->  /blog/first-post
 ```
 
 Only `.mdx` files are treated as posts -- this `README.md` is ignored.
@@ -14,13 +15,10 @@ Every post starts with a YAML frontmatter block:
 
 ```mdx
 ---
-title: "Hardening a fresh VM"
-description: "A practical runbook for locking down a new Linux server."
+title: "My first post"
+description: "A short summary for the index and link previews."
 date: 2026-08-03
 updated: 2026-08-10 # optional -- last meaningful edit
-category: guide # guide | experiment | note
-tags: [security, linux] # optional
-draft: false # optional -- true hides it everywhere
 ---
 
 Your MDX content starts here.
@@ -32,9 +30,6 @@ Your MDX content starts here.
 | `description` | no       | Used for the index blurb, `<meta>` description, and OpenGraph |
 | `date`        | yes      | ISO `YYYY-MM-DD`; posts sort newest-first                     |
 | `updated`     | no       | ISO date; surfaces in the sitemap + JSON-LD                   |
-| `category`    | yes      | One of `guide`, `experiment`, `note`                          |
-| `tags`        | no       | Array of strings                                              |
-| `draft`       | no       | `true` excludes the post from the site and build              |
 
 Reading time is computed automatically from the body.
 
@@ -70,6 +65,4 @@ bodies are authored once in English and served under both locales.
 
 ## Implementation
 
-- The application shell's `<main>` owns page scrolling. Use it as the scroll target or observer root for blog tracking.
-- Keep `getPostHeadings()` and `rehype-slug` aligned on `GithubSlugger`'s document-order de-duplication so table-of-contents links match rendered heading IDs.
 - YAML frontmatter dates can be `Date` objects. Preserve the loader's date normalization and format date-only values in UTC.

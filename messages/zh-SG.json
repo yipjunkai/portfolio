@@ -105,13 +105,7 @@
       "subtitleAttribution": "- Alexander Pope, An Essay on Criticism (1711)",
       "empty": "还没有文章。",
       "readingTime": "阅读约 {minutes} 分钟",
-      "backToBlog": "返回博客",
-      "onThisPage": "本页目录",
-      "categories": {
-        "guide": "指南",
-        "experiment": "实验",
-        "note": "笔记"
-      }
+      "backToBlog": "返回博客"
     }
   },
   "content": {

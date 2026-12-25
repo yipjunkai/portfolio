@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { ThemeProvider } from "next-themes";
 import { Geist, Geist_Mono, Noto_Sans_SC } from "next/font/google";
 import MobileTopNav from "./_components/MobileTopNav";
+import Sidebar from "./_components/Sidebar";
 import ScrollToTop from "./_components/ScrollToTop";
 import ContentEngagementTracker from "./_components/ContentEngagementTracker";
 import GutterField from "./_components/GutterField";
@@ -56,11 +57,9 @@ export async function generateMetadata({ params }: { params: Promise<{ locale: s
 
 export default async function RootLayout({
   children,
-  sidebar,
   params
 }: Readonly<{
   children: React.ReactNode;
-  sidebar: React.ReactNode;
   params: Promise<{ locale: string }>;
 }>) {
   const { locale: requestedLocale } = await params;
@@ -103,7 +102,7 @@ export default async function RootLayout({
               id="portfolio-shell"
               className="absolute left-1/2 z-10 mx-auto flex h-svh w-full max-w-7xl -translate-x-1/2 flex-col lg:flex-row *:lg:h-full"
             >
-              {sidebar}
+              <Sidebar sections={sections} />
               <MobileTopNav sections={sections} />
               <main className="grow overflow-y-auto bg-gray-50 *:mx-auto *:mt-12 *:w-full *:max-w-[900px] *:px-8 *:pb-24 *:md:px-6 *:lg:mt-24 dark:bg-[#131313]">
                 <ScrollToTop />
