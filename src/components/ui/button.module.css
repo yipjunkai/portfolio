@@ -1,0 +1,54 @@
+@keyframes gradient-rotate {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 0%;
+  }
+}
+
+@keyframes shadow-breathe {
+  0%,
+  100% {
+    box-shadow: 0 0 12px rgba(238, 105, 107, 0.4);
+  }
+  50% {
+    box-shadow: 0 0 24px rgba(238, 105, 107, 0.7);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .primaryGlow::before {
+    animation: gradient-rotate 2s ease-in-out infinite;
+    transition: opacity 300ms ease-out;
+  }
+
+  @media (width >= 48rem) {
+    .primaryGlow:not(:hover)::before {
+      animation-play-state: paused;
+    }
+  }
+
+  @media (hover: hover) {
+    .secondaryGlow::after {
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      content: "";
+      opacity: 0;
+      animation: shadow-breathe 2s ease-in-out infinite paused;
+      transition: opacity 300ms ease-out;
+    }
+
+    .primaryGlow:hover::before,
+    .secondaryGlow:hover::after {
+      transition-duration: 150ms;
+    }
+
+    .secondaryGlow:hover::after {
+      opacity: 1;
+      animation-play-state: running;
+    }
+  }
+}

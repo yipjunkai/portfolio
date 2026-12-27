@@ -54,15 +54,6 @@
   --font-mono: var(--font-geist-mono), var(--font-noto-sans-sc);
 }
 
-@keyframes gradient-rotate {
-  0% {
-    background-position: 0% 0%;
-  }
-  100% {
-    background-position: 100% 0%;
-  }
-}
-
 @keyframes copy-shimmer {
   0% {
     opacity: 0;
@@ -79,16 +70,6 @@
 
 @utility animate-copy-shimmer {
   animation: copy-shimmer 0.7s ease-out forwards;
-}
-
-@keyframes shadow-breathe {
-  0%,
-  100% {
-    box-shadow: 0 0 12px rgba(238, 105, 107, 0.4);
-  }
-  50% {
-    box-shadow: 0 0 24px rgba(238, 105, 107, 0.7);
-  }
 }
 
 @theme inline {
