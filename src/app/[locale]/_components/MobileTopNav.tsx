@@ -8,20 +8,28 @@ import LanguageChanger from "./LanguageChanger";
 import { ExternalLinkIcon } from "lucide-react";
 import { useTranslations } from "next-intl";
 import type { Sections } from "./navSections";
+import styles from "./MobileTopNav.module.css";
 
 export default function MobileTopNav(props: { sections: Sections[] }) {
-  const [isOpen, setIsOpen] = useState(false);
-  const toggleRef = useRef<HTMLButtonElement>(null);
+  const [isOpen, setIsOpen] = useState<boolean | null>(null);
+  const menuRef = useRef<HTMLDetailsElement>(null);
+  const toggleRef = useRef<HTMLElement>(null);
   const t = useTranslations("common.nav");
 
   const flatRoutes = props.sections.flatMap(section => section.routes);
 
   useEffect(() => {
+    setIsOpen(menuRef.current?.open ?? false);
+  }, []);
+
+  useEffect(() => {
     if (!isOpen) return;
 
     const desktop = window.matchMedia("(width >= 64rem)");
+    const menu = menuRef.current;
+    if (!menu) return;
     if (desktop.matches) {
-      setIsOpen(false);
+      menu.open = false;
       return;
     }
 
@@ -29,7 +37,7 @@ export default function MobileTopNav(props: { sections: Sections[] }) {
     if (main) main.inert = true;
 
     function closeOnDesktop(event: MediaQueryListEvent) {
-      if (event.matches) setIsOpen(false);
+      if (event.matches && menu) menu.open = false;
     }
 
     desktop.addEventListener("change", closeOnDesktop);
@@ -40,21 +48,15 @@ export default function MobileTopNav(props: { sections: Sections[] }) {
   }, [isOpen]);
 
   function closeMenu() {
+    if (menuRef.current) menuRef.current.open = false;
     setIsOpen(false);
     toggleRef.current?.focus();
   }
 
   return (
-    <div
-      className="relative"
-      onKeyDown={event => {
-        if (event.key !== "Escape" || !isOpen || event.defaultPrevented) return;
-        event.preventDefault();
-        closeMenu();
-      }}
-    >
+    <div className="relative">
       <nav
-        inert={isOpen}
+        inert={isOpen === true}
         className="flex w-full flex-row items-center justify-between border-b border-neutral-300 bg-gray-50 p-4 pl-6 lg:hidden dark:border-neutral-800 dark:bg-[#131313]"
       >
         <Link href="/" className="cursor-pointer transition-opacity hover:opacity-80">
@@ -65,79 +67,81 @@ export default function MobileTopNav(props: { sections: Sections[] }) {
           <div className="size-10 md:size-12"></div>
         </div>
       </nav>
-      <button
-        ref={toggleRef}
-        onClick={event => {
-          event.currentTarget.focus();
-          setIsOpen(open => !open);
+      <details
+        ref={menuRef}
+        suppressHydrationWarning
+        onToggle={event => {
+          if (event.target === event.currentTarget) setIsOpen(event.currentTarget.open);
         }}
-        className="group absolute top-4 right-4 z-50 flex size-10 cursor-pointer items-center justify-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:size-12 lg:hidden"
-        aria-label={t("toggleMenu")}
-        aria-expanded={isOpen}
-      >
-        <div className="space-y-2">
-          <span
-            className={`block h-1 w-6 origin-center rounded-full bg-neutral-500 transition-transform ease-in-out motion-reduce:transition-none md:w-8 ${isOpen ? "translate-y-1.5 rotate-45" : ""}`}
-          ></span>
-          <span
-            className={`block h-1 w-4 origin-center rounded-full bg-linear-to-r from-grad-1 to-grad-2 transition-transform ease-in-out motion-reduce:transition-none md:w-6 ${isOpen ? "w-6 -translate-y-1.5 -rotate-45 md:w-8" : ""}`}
-          ></span>
-        </div>
-      </button>
-      <div
-        inert={!isOpen}
-        className={`absolute top-0 left-0 z-40 h-svh w-full overflow-y-auto bg-background transition-all duration-500 motion-reduce:transition-none lg:hidden ${
-          isOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
-        } flex flex-col gap-6 py-16 *:mx-12 md:gap-8`}
-        style={{
-          transitionTimingFunction: "cubic-bezier(0.4, 0.1, 0.6, 1.0)"
+        onKeyDown={event => {
+          if (event.key !== "Escape" || !event.currentTarget.open || event.defaultPrevented) return;
+          event.preventDefault();
+          closeMenu();
         }}
+        className="group/menu absolute inset-x-0 top-0 z-40 motion-safe:details-content:transition-[content-visibility] motion-safe:details-content:transition-discrete motion-safe:details-content:duration-500 lg:hidden"
       >
-        {flatRoutes.map((route, index) => {
-          const className = `flex flex-row items-center justify-between rounded-md text-4xl capitalize transition-all duration-150 ease-in focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:text-5xl ${
-            isOpen ? "opacity-100" : "opacity-0 delay-0!"
-          }`;
-          const style = { transitionDelay: `${index * 0.1 + 0.4}s` };
-          const children = (
-            <>
-              <span>{route.name}</span>
-              {route.external && <ExternalLinkIcon className="size-6" />}
-            </>
-          );
+        <summary
+          ref={toggleRef}
+          className="absolute top-4 right-4 z-50 flex size-10 cursor-pointer list-none items-center justify-center rounded-md focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none md:size-12 [&::-webkit-details-marker]:hidden"
+          aria-label={t("toggleMenu")}
+        >
+          <div className="space-y-2">
+            <span className="block h-1 w-6 origin-center rounded-full bg-neutral-500 transition-transform ease-in-out group-open/menu:translate-y-1.5 group-open/menu:rotate-45 motion-reduce:transition-none md:w-8"></span>
+            <span className="block h-1 w-4 origin-center rounded-full bg-linear-to-r from-grad-1 to-grad-2 transition-transform ease-in-out group-open/menu:w-6 group-open/menu:-translate-y-1.5 group-open/menu:-rotate-45 motion-reduce:transition-none md:w-6 md:group-open/menu:w-8"></span>
+          </div>
+        </summary>
+        <nav
+          aria-label={t("portfolio")}
+          inert={isOpen === false}
+          className={`${styles.panel} absolute inset-x-0 top-0 flex h-svh -translate-y-full flex-col gap-6 overflow-y-auto bg-background py-16 opacity-0 transition-all duration-500 *:mx-12 group-not-open/menu:pointer-events-none group-open/menu:translate-y-0 group-open/menu:opacity-100 motion-reduce:transition-none md:gap-8`}
+          style={{
+            transitionTimingFunction: "cubic-bezier(0.4, 0.1, 0.6, 1.0)"
+          }}
+        >
+          {flatRoutes.map((route, index) => {
+            const className = `${styles.item} flex flex-row items-center justify-between rounded-md text-4xl capitalize opacity-0 transition-all duration-150 ease-in group-open/menu:opacity-100 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none motion-reduce:transition-none md:text-5xl`;
+            const style = { animationDelay: `${400 + index * 100}ms` };
+            const children = (
+              <>
+                <span>{route.name}</span>
+                {route.external && <ExternalLinkIcon className="size-6" />}
+              </>
+            );
 
-          return route.external ? (
-            <a
-              key={route.name}
-              href={route.href}
-              onClick={closeMenu}
-              className={className}
-              style={style}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              {children}
-            </a>
-          ) : (
-            <Link key={route.name} href={route.href} onClick={closeMenu} className={className} style={style}>
-              {children}
-            </Link>
-          );
-        })}
-        <div className="mt-auto flex flex-row items-center justify-between">
-          <ThemeChanger
-            className={`transition-all duration-150 ease-in motion-reduce:transition-none ${isOpen ? "opacity-100" : "opacity-0 delay-0!"}`}
-            style={{
-              transitionDelay: `${flatRoutes.length * 0.1 + 0.4}s`
-            }}
-          />
-          <LanguageChanger
-            className={`transition-all duration-150 ease-in motion-reduce:transition-none ${isOpen ? "opacity-100" : "opacity-0 delay-0!"}`}
-            style={{
-              transitionDelay: `${flatRoutes.length * 0.1 + 0.4}s`
-            }}
-          />
-        </div>
-      </div>
+            return route.external ? (
+              <a
+                key={route.name}
+                href={route.href}
+                onClick={closeMenu}
+                className={className}
+                style={style}
+                target={route.sidebarDialog === "email" ? undefined : "_blank"}
+                rel={route.sidebarDialog === "email" ? undefined : "noopener noreferrer"}
+              >
+                {children}
+              </a>
+            ) : (
+              <Link key={route.name} href={route.href} onClick={closeMenu} className={className} style={style}>
+                {children}
+              </Link>
+            );
+          })}
+          <div className="mt-auto flex flex-row items-center justify-between">
+            <ThemeChanger
+              className={`${styles.item} opacity-0 transition-all duration-150 ease-in group-open/menu:opacity-100 motion-reduce:transition-none`}
+              style={{
+                animationDelay: `${400 + flatRoutes.length * 100}ms`
+              }}
+            />
+            <LanguageChanger
+              className={`${styles.item} opacity-0 transition-all duration-150 ease-in group-open/menu:opacity-100 motion-reduce:transition-none`}
+              style={{
+                animationDelay: `${400 + flatRoutes.length * 100}ms`
+              }}
+            />
+          </div>
+        </nav>
+      </details>
     </div>
   );
 }

@@ -15,6 +15,24 @@ function DialogTrigger({ ...props }: React.ComponentProps<typeof DialogPrimitive
   return <DialogPrimitive.Trigger data-slot="dialog-trigger" {...props} />;
 }
 
+function DialogAnchor({ onClick, ...props }: React.ComponentPropsWithRef<"a">) {
+  return (
+    <a
+      {...props}
+      type={undefined}
+      onClick={event => {
+        if (!onClick || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) {
+          return;
+        }
+
+        // Let Radix open the dialog before cancelling the link's default action.
+        onClick(event);
+        event.preventDefault();
+      }}
+    />
+  );
+}
+
 function DialogPortal({ ...props }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
   return <DialogPrimitive.Portal data-slot="dialog-portal" {...props} />;
 }
@@ -106,6 +124,7 @@ function DialogDescription({ className, ...props }: React.ComponentProps<typeof 
 
 export {
   Dialog,
+  DialogAnchor,
   DialogClose,
   DialogContent,
   DialogDescription,

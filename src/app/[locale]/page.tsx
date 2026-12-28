@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { AnimatedIconButton } from "@/components/ui/animated-icon-button";
+import { AnimatedIconLink } from "@/components/ui/animated-icon-link";
+import { siteConfig } from "@/config";
 import { MapPinIcon } from "@heroicons/react/24/solid";
 import { DownloadIcon } from "@/components/ui/download";
 import { SendIcon } from "@/components/ui/send";
@@ -30,6 +31,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const t = await getTranslations("content.home");
   const tCommon = await getTranslations("common.home");
   const tMeta = await getTranslations("content.meta");
+  const emailLink = { href: `mailto:${siteConfig.email}`, label: tCommon("emailMe"), icon: SendIcon };
 
   const profileJsonLd = getProfilePageJsonLd({
     locale,
@@ -53,11 +55,12 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
         </h2>
         {t("aboutMe").trim() !== "" && <p className="text-pretty">{t("aboutMe")}</p>}
         <div className="flex flex-col gap-4 *:flex *:items-center *:gap-4 *:text-2xl lg:flex-row">
+          <AnimatedIconLink {...emailLink} className="lg:hidden" />
           <EmailMeDialog>
-            <AnimatedIconButton variant="default" icon={SendIcon} label={tCommon("emailMe")} />
+            <AnimatedIconLink {...emailLink} className="max-lg:hidden" />
           </EmailMeDialog>
           <ResumePDFDialog>
-            <AnimatedIconButton variant="secondary" icon={DownloadIcon} label={tCommon("viewCv")} />
+            <AnimatedIconLink href={siteConfig.resume.url} variant="secondary" icon={DownloadIcon} label={tCommon("viewCv")} />
           </ResumePDFDialog>
         </div>
         <HomeEvidence />

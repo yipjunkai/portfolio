@@ -31,6 +31,50 @@ test("navigation and language switching preserve the current page", async ({ pag
   await expect(page.locator("html")).toHaveAttribute("lang", "en-SG");
 });
 
+test("the email link opens the existing dialog and regains focus", async ({ page }) => {
+  await page.goto("/");
+  const triggers = [
+    page.getByRole("main").getByRole("link", { name: "Email me" }),
+    page.getByRole("navigation").getByRole("link", { name: "Email", exact: true })
+  ];
+
+  for (const trigger of triggers) {
+    await trigger.click();
+    const dialog = page.getByRole("dialog");
+    await expect(dialog).toBeVisible();
+    await expect(dialog.locator(`a[href="mailto:${siteConfig.email}"]`)).toBeVisible();
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(trigger).toBeFocused();
+  }
+});
+
+test("the mobile homepage email link hands off to the mail app", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+
+  const email = page.getByRole("main").getByRole("link", { name: "Email me" });
+  await expect(email).toHaveAttribute("href", `mailto:${siteConfig.email}`);
+  await expect(email).not.toHaveAttribute("aria-haspopup");
+  const click = await email.evaluateHandle(link => {
+    const wasIntercepted = new Promise<boolean>(resolve => {
+      document.addEventListener(
+        "click",
+        event => {
+          if (!(event.target instanceof Node) || !link.contains(event.target)) return;
+          resolve(event.defaultPrevented);
+          event.preventDefault();
+        },
+        { once: true }
+      );
+    });
+    return { wasIntercepted };
+  });
+  await email.click();
+  expect(await click.evaluate(({ wasIntercepted }) => wasIntercepted)).toBe(false);
+  await expect(page.getByRole("dialog")).toBeHidden();
+});
+
 test("resume dialog renders and downloads the PDF", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
   const { promise: resumeReady, resolve: releaseResume } = Promise.withResolvers<void>();
@@ -39,7 +83,7 @@ test("resume dialog renders and downloads the PDF", async ({ page }) => {
     await route.fulfill({ contentType: "application/pdf", body: resume });
   });
   await page.goto("/");
-  const trigger = page.getByRole("button", { name: "View resume" });
+  const trigger = page.getByRole("link", { name: "View resume" });
   await trigger.click();
 
   const dialog = page.getByRole("dialog", { name: "Here's my resume" });
@@ -69,7 +113,7 @@ test("resume dialog stays open when the PDF cannot be loaded", async ({ page }) 
   await page.route(siteConfig.resume.url, route => route.fulfill({ status: 404 }));
   await page.goto("/");
 
-  const trigger = page.getByRole("button", { name: "View resume" });
+  const trigger = page.getByRole("link", { name: "View resume" });
   await trigger.click();
 
   const dialog = page.getByRole("dialog", { name: "Here's my resume" });
@@ -84,10 +128,26 @@ test("resume dialog stays open when the PDF cannot be loaded", async ({ page }) 
 
 test("mobile menu navigates and changes the theme", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
   await page.goto("/");
-  const menu = page.getByRole("button", { name: "Toggle navigation menu" });
+  const menu = page.getByLabel("Toggle navigation menu");
+  const disclosure = page.locator("details").filter({ has: menu });
+  const opening = await disclosure.evaluateHandle(element => {
+    const panel = element.querySelector("nav");
+    const firstLink = panel?.querySelector("a");
+    if (!panel || !firstLink) throw new Error("Missing mobile navigation");
+
+    function animationStart(target: Element) {
+      return new Promise<number>(resolve => {
+        target.addEventListener("animationstart", event => resolve(event.timeStamp), { once: true });
+      });
+    }
+
+    return { panel: animationStart(panel), firstLink: animationStart(firstLink) };
+  });
   await menu.click();
-  await expect(menu).toHaveAttribute("aria-expanded", "true");
+  await expect(disclosure).toHaveAttribute("open", "");
+  expect(await opening.evaluate(async ({ panel, firstLink }) => (await firstLink) - (await panel))).toBeGreaterThan(0);
 
   await page.getByRole("button", { name: "Change theme to dark" }).click();
   await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
@@ -96,8 +156,42 @@ test("mobile menu navigates and changes the theme", async ({ page }) => {
 
   await page.getByRole("link", { name: "Projects", exact: true }).click();
   await expect(page).toHaveURL("/projects");
-  await expect(menu).toHaveAttribute("aria-expanded", "false");
+  await expect(disclosure).not.toHaveAttribute("open");
   await expect(page.getByRole("heading", { level: 1 })).toHaveText("Projects");
+});
+
+test.describe("mobile controls without JavaScript", () => {
+  test.use({ javaScriptEnabled: false, viewport: { width: 390, height: 844 } });
+
+  test("the résumé link requests the PDF directly", async ({ page }) => {
+    await page.goto("/");
+    const [request] = await Promise.all([
+      page.waitForRequest(request => request.isNavigationRequest() && request.url() === siteConfig.resume.url),
+      page.getByRole("link", { name: "View resume" }).click()
+    ]);
+    expect(request.method()).toBe("GET");
+  });
+
+  for (const { home, projects } of [
+    { home: "/", projects: "/projects" },
+    { home: "/zh-SG", projects: `/zh-SG/${encodeURIComponent("项目")}` }
+  ]) {
+    test(`opens the native menu and exposes contact links from ${home}`, async ({ page }) => {
+      await page.goto(home);
+      const main = page.getByRole("main");
+      await expect(main.getByRole("link").and(main.locator(`a[href="mailto:${siteConfig.email}"]`))).toBeVisible();
+      await expect(main.locator(`a[href="${siteConfig.resume.url}"]`)).toBeVisible();
+
+      const menu = page.locator("details");
+      const projectsLink = menu.locator(`a[href="${projects}"]`);
+      await expect(projectsLink).toBeHidden();
+      await menu.locator("summary").press("Enter");
+      await expect(menu).toHaveAttribute("open", "");
+      await expect(menu.locator(`a[href="mailto:${siteConfig.email}"]`)).toBeVisible();
+      await projectsLink.click();
+      await expect(page).toHaveURL(projects);
+    });
+  }
 });
 
 test("theme switching reveals the new theme and skips the animation with reduced motion", async ({ page }) => {

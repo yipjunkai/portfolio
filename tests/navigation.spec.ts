@@ -69,12 +69,13 @@ test("the mobile menu keeps focus off the covered page and returns it on Escape"
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
 
-  const menu = page.getByRole("button", { name: "Toggle navigation menu" });
-  const contact = page.getByRole("button", { name: "Email me" });
+  const menu = page.getByLabel("Toggle navigation menu");
+  const contact = page.getByRole("link", { name: "Email me" });
   const contactElement = await contact.elementHandle();
   const projectsLink = page.getByRole("link", { name: "Projects", exact: true });
+  const panelLink = page.locator("details a").filter({ hasText: "Projects" });
   await menu.focus();
-  await projectsLink.evaluate(link => link.focus());
+  await panelLink.evaluate(link => link.focus());
   await expect(menu).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(contact).toBeFocused();
@@ -85,7 +86,7 @@ test("the mobile menu keeps focus off the covered page and returns it on Escape"
   await expect(projectsLink).toBeFocused();
   await page.keyboard.press("Escape");
   await expect(menu).toBeFocused();
-  await projectsLink.evaluate(link => link.focus());
+  await panelLink.evaluate(link => link.focus());
   await expect(menu).toBeFocused();
   await page.keyboard.press("Tab");
   await expect(contact).toBeFocused();
@@ -106,6 +107,13 @@ test.describe("page discovery without JavaScript", () => {
       await expect(page.getByRole("heading", { level: 1, name: label, exact: true })).toBeVisible();
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new URL(path, siteConfig.url).href);
     }
+  });
+
+  test("the sidebar email link shows its external-link icon without JavaScript", async ({ page }) => {
+    await page.goto("/");
+    const email = page.getByRole("navigation").getByRole("link", { name: "Email", exact: true });
+    await expect(email).toHaveAttribute("href", `mailto:${siteConfig.email}`);
+    await expect(email.locator("noscript svg")).toBeVisible();
   });
 
   for (const { path, locale, title, destination } of [

@@ -3,6 +3,7 @@
 import Image from "next/image";
 import { Link, usePathname } from "@/i18n/navigation";
 import EmailMeDialog from "./EmailMeDialog";
+import { DialogAnchor } from "@/components/ui/dialog";
 import ThemeChanger from "./ThemeChanger";
 import LanguageChanger from "./LanguageChanger";
 import { ExternalLinkIcon } from "lucide-react";
@@ -40,9 +41,12 @@ export default function Sidebar(props: { sections: Sections[] }) {
                 if (opensEmailDialog) {
                   return (
                     <EmailMeDialog key={route.name}>
-                      <button type="button" className={`${className} cursor-pointer`}>
+                      <DialogAnchor href={route.href} className={className}>
                         {children}
-                      </button>
+                        <noscript className="ml-auto">
+                          <ExternalLinkIcon className="size-4" aria-hidden="true" />
+                        </noscript>
+                      </DialogAnchor>
                     </EmailMeDialog>
                   );
                 }
