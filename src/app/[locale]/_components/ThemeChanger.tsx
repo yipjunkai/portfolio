@@ -4,13 +4,15 @@ import { cn } from "@/components/lib/utils";
 import { MoonIcon, SunIcon } from "@heroicons/react/24/solid";
 import { useTranslations } from "next-intl";
 import { useTheme } from "next-themes";
-import { type HTMLAttributes, useEffect, useState } from "react";
+import { type HTMLAttributes, useEffect, useRef, useState } from "react";
 import { flushSync } from "react-dom";
+import styles from "./ThemeChanger.module.css";
 
 let activeReveal: ViewTransition | undefined;
 
 function clearReveal(root: HTMLElement) {
   root.removeAttribute("data-theme-reveal");
+  root.querySelector("[data-theme-reveal-toggle]")?.removeAttribute("data-theme-reveal-toggle");
   root.style.removeProperty("--theme-reveal-x");
   root.style.removeProperty("--theme-reveal-y");
   root.style.removeProperty("--theme-reveal-radius");
@@ -22,6 +24,8 @@ export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDi
   const t = useTranslations("common");
 
   const [mounted, setMounted] = useState(false);
+  const indicatorRef = useRef<HTMLDivElement>(null);
+  const slideRef = useRef<Animation | undefined>(undefined);
 
   useEffect(() => {
     // Wait for initial paint before enabling theme transitions.
@@ -39,8 +43,29 @@ export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDi
       clearReveal(root);
     }
 
-    if (theme === resolvedTheme || !document.startViewTransition || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (theme === resolvedTheme || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      slideRef.current?.cancel();
       setTheme(theme);
+      return;
+    }
+
+    function applyTheme() {
+      const indicator = indicatorRef.current;
+      const from = indicator ? getComputedStyle(indicator).clipPath : undefined;
+      slideRef.current?.cancel();
+      // The new snapshot needs the applied theme. The indicator animates independently of CSS theme transitions.
+      flushSync(() => setTheme(theme));
+      if (indicator && from !== undefined) {
+        const to = getComputedStyle(indicator).clipPath;
+        slideRef.current = indicator.animate([{ clipPath: from }, { clipPath: to }], {
+          duration: 300,
+          easing: "cubic-bezier(0.22, 0.61, 0.36, 1)"
+        });
+      }
+    }
+
+    if (!document.startViewTransition) {
+      applyTheme();
       return;
     }
 
@@ -50,14 +75,13 @@ export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDi
     const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
 
     root.setAttribute("data-theme-reveal", "");
+    button.parentElement?.setAttribute("data-theme-reveal-toggle", "");
     root.style.setProperty("--theme-reveal-x", `${x}px`);
     root.style.setProperty("--theme-reveal-y", `${y}px`);
     root.style.setProperty("--theme-reveal-radius", `${radius}px`);
 
     const transition = document.startViewTransition(() => {
-      if (activeReveal !== transition) return;
-      // The new snapshot must capture the applied theme, not a pending React update.
-      flushSync(() => setTheme(theme));
+      if (activeReveal === transition) applyTheme();
     });
     activeReveal = transition;
 
@@ -83,7 +107,7 @@ export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDi
   return (
     <div
       className={cn(
-        "relative flex w-min items-center gap-2 overflow-visible rounded-full bg-linear-to-r from-grad-1 to-grad-2 p-1 text-neutral-200 before:absolute before:-inset-1 before:z-0 before:animate-[gradient-rotate_2s_ease-in-out_infinite] before:rounded-full before:bg-[linear-gradient(to_right,var(--color-grad-1),var(--color-grad-1),var(--color-grad-3),var(--color-grad-3),var(--color-grad-1),var(--color-grad-1),var(--color-grad-3),var(--color-grad-3),var(--color-grad-1))] before:bg-size-[200%_100%] before:opacity-80 before:blur-md before:content-[''] motion-reduce:before:animate-none lg:gap-1 lg:before:animate-none lg:before:opacity-0",
+        "relative flex w-min items-center gap-2 overflow-visible rounded-full bg-linear-to-r from-grad-1 to-grad-2 p-1 text-neutral-200 before:absolute before:-inset-1 before:z-0 before:animate-(--animate-gradient-rotate) before:rounded-full before:bg-[linear-gradient(to_right,var(--color-grad-1),var(--color-grad-1),var(--color-grad-3),var(--color-grad-3),var(--color-grad-1),var(--color-grad-1),var(--color-grad-3),var(--color-grad-3),var(--color-grad-1))] before:bg-size-[200%_100%] before:opacity-80 before:blur-md before:content-[''] motion-reduce:before:animate-none lg:gap-1 lg:before:animate-none lg:before:opacity-0",
         className
       )}
       style={style}
@@ -92,7 +116,7 @@ export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDi
         <button
           key={button.theme}
           onClick={event => changeTheme(button.theme, event.currentTarget)}
-          className={`z-20 rounded-full p-1 transition-colors duration-300 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none ${mounted && resolvedTheme === button.theme ? "text-purple-600" : ""}`}
+          className="z-20 rounded-full p-1 focus-visible:ring-2 focus-visible:ring-white/80 focus-visible:outline-none"
           aria-label={t("aria.changeTheme", { theme: button.themeName })}
         >
           {button.icon}
@@ -100,12 +124,19 @@ export default function ThemeChanger({ className, style }: HTMLAttributes<HTMLDi
       ))}
 
       <div
+        ref={indicatorRef}
+        aria-hidden="true"
+        data-side={mounted && resolvedTheme === "light" ? "right" : "left"}
         className={cn(
-          "absolute size-9 rounded-full bg-white transition-all duration-300 motion-reduce:transition-none md:size-8 lg:size-6",
-          mounted ? "opacity-100" : "opacity-0",
-          !mounted || resolvedTheme === "dark" ? "translate-x-0.5" : "translate-x-12.5 md:translate-x-11.5 lg:translate-x-8.5"
+          styles.indicator,
+          "pointer-events-none absolute inset-0 z-30 flex items-center justify-between bg-white p-2 text-purple-600 transition-opacity duration-300 motion-reduce:transition-none",
+          mounted ? "opacity-100" : "opacity-0"
         )}
-      />
+      >
+        {buttons.map(button => (
+          <span key={button.theme}>{button.icon}</span>
+        ))}
+      </div>
     </div>
   );
 }

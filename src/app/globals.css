@@ -8,11 +8,21 @@
   --color-grad-1: #ee696b;
   --color-grad-2: #523a78;
   --color-grad-3: #a855f7;
+  --animate-gradient-rotate: gradient-rotate 2s ease-in-out infinite;
   --scrollbar-color: #aeaeae;
 }
 
 [data-theme="dark"] {
   --scrollbar-color: #1f1f1f;
+}
+
+@keyframes gradient-rotate {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 0%;
+  }
 }
 
 @keyframes theme-reveal {
@@ -30,9 +40,20 @@
 
 :root[data-theme-reveal]::view-transition-group(root),
 :root[data-theme-reveal]::view-transition-old(root),
-:root[data-theme-reveal]::view-transition-new(root) {
+:root[data-theme-reveal]::view-transition-new(root),
+:root[data-theme-reveal]::view-transition-group(theme-toggle),
+:root[data-theme-reveal]::view-transition-new(theme-toggle) {
   animation: none;
   mix-blend-mode: normal;
+}
+
+/* Keep the toggle live above the reveal so its indicator can slide. */
+[data-theme-reveal-toggle] {
+  view-transition-name: theme-toggle;
+}
+
+:root[data-theme-reveal]::view-transition-old(theme-toggle) {
+  display: none;
 }
 
 @media (prefers-reduced-motion: no-preference) {

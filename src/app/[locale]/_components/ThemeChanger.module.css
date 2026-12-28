@@ -1,0 +1,21 @@
+.indicator {
+  --indicator-radius: 1.125rem;
+  --indicator-inset: calc(var(--indicator-radius) + 0.375rem);
+  clip-path: circle(var(--indicator-radius) at var(--indicator-inset) 50%);
+}
+
+.indicator[data-side="right"] {
+  clip-path: circle(var(--indicator-radius) at calc(100% - var(--indicator-inset)) 50%);
+}
+
+@media (width >= 48rem) {
+  .indicator {
+    --indicator-radius: 1rem;
+  }
+}
+
+@media (width >= 64rem) {
+  .indicator {
+    --indicator-radius: 0.75rem;
+  }
+}
