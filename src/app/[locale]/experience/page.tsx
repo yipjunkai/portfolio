@@ -80,7 +80,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
         { name: "NestJS", section: "backend" },
         { name: "FastAPI", section: "backend" },
         { name: "Python", section: "language" },
-        { name: "Typescript", section: "language" },
+        { name: "TypeScript", section: "language" },
         { name: "PostgreSQL", section: "database" },
         { name: "MongoDB", section: "database" },
         { name: "Redis", section: "database" },
@@ -106,7 +106,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
         { name: "NestJS", section: "backend" },
         { name: "FastAPI", section: "backend" },
         { name: "Python", section: "language" },
-        { name: "Typescript", section: "language" },
+        { name: "TypeScript", section: "language" },
         { name: "PostgreSQL", section: "database" }
       ],
       description: t("jobs.dsbj.description"),
@@ -128,7 +128,7 @@ export default async function Experience({ params }: { params: Promise<{ locale:
         { name: "Flutter", section: "frontend" },
         { name: "Angular", section: "frontend" },
         { name: "Dart", section: "language" },
-        { name: "Typescript", section: "language" },
+        { name: "TypeScript", section: "language" },
         { name: "Firebase", section: "database" }
       ],
       description: t("jobs.works.description"),

@@ -55,7 +55,7 @@ export default async function Projects() {
       bulletPoints: [t("oceanfrontHardware.bullet1"), t("oceanfrontHardware.bullet2"), t("oceanfrontHardware.bullet3")],
       techStack: [
         { name: "Next.js", section: "frontend" },
-        { name: "Typescript", section: "language" },
+        { name: "TypeScript", section: "language" },
         { name: "Strapi", section: "backend" },
         { name: "Stripe", section: "service" },
         { name: "Meilisearch", section: "backend" }

@@ -129,8 +129,8 @@
     "home": {
       "greeting": "Hey, I'm ",
       "name": "Jun Kai",
-      "location": "Singapore & US",
-      "aboutMe": "I’m a full-stack developer that writes rust projects in my spare time. Currently based in New York, familiar with San Francisco and Singapore. I love meeting people and hearing new ideas, let's chat!",
+      "location": "New York City",
+      "aboutMe": "I’m a Singaporean software engineer at Tetrix, where I build tools for private markets. I like writing Rust in my spare time. Let’s chat!",
       "evidence": {
         "pyvolr": {
           "label": "pyvolr",
@@ -138,7 +138,7 @@
         },
         "secretsSpotter": {
           "label": "secrets-spotter",
-          "claim": "Browser extension to find leaked credentials in web pages and live network traffic, written with a rust core."
+          "claim": "Browser extension to find leaked credentials in web pages and live network traffic, written with a Rust core."
         },
         "oceanfront": {
           "label": "Oceanfront Hardware",
@@ -227,7 +227,7 @@
         "name": "pyvolr",
         "role": "Open-source Project",
         "description": "A Python library for Black-Scholes-Merton and Black-76 option pricing. It computes all five Greeks and implied volatility, works on NumPy arrays and can replace `py_vollib` or `vollib`.",
-        "bullet1": "In a benchmark of 1 million implied-volatility solves, pyvolr was about twice as fast as fast-vollib’s numba backend and about 12 times as fast as opengreeks. Its Rust core, exposed through PyO3 and parallelised with rayon, prices 1 million strikes in about 4 ms. Scalar inputs take less than a microsecond.",
+        "bullet1": "In a benchmark of 1 million implied-volatility solves, pyvolr was about twice as fast as fast-vollib’s Numba backend and about 12 times as fast as opengreeks. Its Rust core, exposed through PyO3 and parallelised with rayon, prices 1 million strikes in about 4 ms. Scalar inputs take less than a microsecond.",
         "bullet2": "Implied volatility stays exact to f64 precision down to option prices of 1e-215. At those prices, fast-vollib, opengreeks and quantforge return incorrect constants without raising an error. The solver uses Jäckel’s “Let’s Be Rational” with an `erfcx`-based normal CDF. CI checks the results against high-precision mpmath references.",
         "bullet3": "PyPI wheels cover Python 3.10 through 3.14 on Linux, macOS and Windows, including free-threaded 3.13t and 3.14t. Releases use PyPI Trusted Publishing without stored credentials. Existing users of `py_vollib` or `py_vollib_vectorized` can switch by changing one import.",
         "chartCaptionThroughput": "Throughput vs the active BSM ecosystem (log-log, by array size)",

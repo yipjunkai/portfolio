@@ -129,8 +129,8 @@
     "home": {
       "greeting": "嗨，我是",
       "name": "俊凯",
-      "location": "新加坡与美国",
-      "aboutMe": "我做全栈开发，平时喜欢用 Rust 写些项目。我目前在纽约，也熟悉旧金山和新加坡。我喜欢认识新朋友，也爱听大家分享新点子。欢迎找我聊聊！",
+      "location": "纽约市",
+      "aboutMe": "我是新加坡人，在 Tetrix 做软件开发，主要给私募投资团队开发工具。平时也喜欢用 Rust 写些自己的项目。欢迎找我聊聊！",
       "evidence": {
         "pyvolr": {
           "label": "pyvolr",
@@ -227,7 +227,7 @@
         "name": "pyvolr",
         "role": "开源项目",
         "description": "用 Black-Scholes-Merton 和 Black-76 模型为期权定价的 Python 库，可计算五项希腊字母指标和隐含波动率。支持 NumPy 数组，可直接替换 `py_vollib` 或 `vollib`。",
-        "bullet1": "用 100 万次隐含波动率求解做基准测试，pyvolr 的速度约是 fast-vollib（numba 后端）的 2 倍、opengreeks 的 12 倍。Rust 核心通过 PyO3 接入 Python，用 rayon 并行计算，约 4 毫秒即可算出 100 万个执行价对应的期权价格。单个输入的计算耗时不到 1 微秒。",
+        "bullet1": "用 100 万次隐含波动率求解做基准测试，pyvolr 的速度约是 fast-vollib（Numba 后端）的 2 倍、opengreeks 的 12 倍。Rust 核心通过 PyO3 接入 Python，用 rayon 并行计算，约 4 毫秒即可算出 100 万个执行价对应的期权价格。单个输入的计算耗时不到 1 微秒。",
         "bullet2": "即使期权价格低至 1e-215，算出的隐含波动率仍保持 f64 精度。fast-vollib、opengreeks 和 quantforge 在这个价位会返回错误的常数，却不报错。求解器采用 Jäckel 的「Let’s Be Rational」，并用 `erfcx` 计算正态累积分布函数。CI 会用 mpmath 的高精度结果校验计算值。",
         "bullet3": "PyPI 上提供适用于 Linux、macOS 和 Windows 的 wheel 包，支持 Python 3.10 至 3.14，包括自由线程版 3.13t 和 3.14t。通过 PyPI Trusted Publishing 发布，无需保存凭据。原先使用 `py_vollib` 或 `py_vollib_vectorized` 的用户只需改一行 `import` 就能切换。",
         "chartCaptionThroughput": "pyvolr 与当前 BSM 生态的吞吐量对比（按数组大小的双对数图）",
