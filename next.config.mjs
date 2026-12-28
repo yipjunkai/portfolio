@@ -13,6 +13,9 @@ const securityHeaders = [
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  experimental: {
+    globalNotFound: true
+  },
   rewrites: async () => {
     return [
       {

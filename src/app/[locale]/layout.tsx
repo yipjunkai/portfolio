@@ -38,6 +38,8 @@ export function generateStaticParams() {
   return routing.locales.map(locale => ({ locale }));
 }
 
+export const dynamicParams = false;
+
 export async function generateMetadata({ params }: { params: Promise<{ locale: string }> }): Promise<Metadata> {
   const { locale: requestedLocale } = await params;
   const locale = requireLocale(requestedLocale);

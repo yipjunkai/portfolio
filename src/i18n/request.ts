@@ -20,10 +20,9 @@ function deepMerge<T extends Record<string, unknown>>(fallback: T, locale: T): T
   return result;
 }
 
-export default getRequestConfig(async () => {
-  // The proxy rejects unknown locale prefixes; retain the fallback as a defensive
-  // default rather than changing this request path into a 404.
-  const requested = await rootParams.locale();
+export default getRequestConfig(async config => {
+  // The global 404 has no route params, but the proxy can still negotiate its locale.
+  const requested = (await rootParams.locale()) ?? (await config.requestLocale);
 
   const locale = hasLocale(routing.locales, requested) ? requested : routing.defaultLocale;
 

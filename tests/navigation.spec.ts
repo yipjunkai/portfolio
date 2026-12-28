@@ -107,4 +107,29 @@ test.describe("page discovery without JavaScript", () => {
       await expect(page.locator('link[rel="canonical"]')).toHaveAttribute("href", new URL(path, siteConfig.url).href);
     }
   });
+
+  for (const { path, locale, title, destination } of [
+    { path: "/missing-page", locale: "en-SG", title: "Page not found", destination: "/projects" },
+    { path: "/blog/missing-post", locale: "en-SG", title: "Page not found", destination: "/projects" },
+    { path: "/zh-SG/missing-page", locale: "zh-SG", title: "找不到页面", destination: `/zh-SG/${encodeURIComponent("项目")}` },
+    { path: "/zh-SG/博客/missing-post", locale: "zh-SG", title: "找不到页面", destination: `/zh-SG/${encodeURIComponent("项目")}` },
+    { path: "/zh-SG/missing.pdf", locale: "zh-SG", title: "找不到页面", destination: `/zh-SG/${encodeURIComponent("项目")}` }
+  ]) {
+    test(`404 recovery loads without JavaScript at ${path}`, async ({ page }) => {
+      const response = await page.goto(path);
+      expect(response?.status()).toBe(404);
+      await expect(page.locator("html")).toHaveAttribute("lang", locale);
+      await expect(page.locator('meta[name="robots"]')).toHaveAttribute("content", "noindex");
+
+      const main = page.getByRole("main");
+      await expect(main.getByRole("heading", { level: 1, name: title })).toBeVisible();
+      const links = main.getByRole("navigation").getByRole("link");
+      await expect(links).toHaveCount(4);
+      const projects = links.filter({ hasText: locale === "en-SG" ? "Projects" : "项目" });
+      await expect(projects).toHaveAttribute("href", destination);
+      await projects.click();
+      await expect(page).toHaveURL(destination);
+      await expect(main.getByRole("heading", { level: 1 })).toBeVisible();
+    });
+  }
 });
