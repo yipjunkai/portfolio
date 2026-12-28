@@ -6,7 +6,7 @@ import { SendIcon } from "@/components/ui/send";
 import { getTranslations } from "next-intl/server";
 import { requireLocale } from "@/i18n/locale";
 import { getPageMetadata } from "@/lib/seo";
-import { JsonLd, getPersonJsonLd } from "@/lib/jsonLd";
+import { JsonLd, getProfilePageJsonLd } from "@/lib/jsonLd";
 import EmailMeDialog from "./_components/EmailMeDialog";
 import ResumePDFDialog from "./_components/ResumePDFDialog";
 import HomeEvidence from "./_components/HomeEvidence";
@@ -31,7 +31,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
   const tCommon = await getTranslations("common.home");
   const tMeta = await getTranslations("content.meta");
 
-  const personJsonLd = getPersonJsonLd({
+  const profileJsonLd = getProfilePageJsonLd({
     locale,
     name: tMeta("siteName"),
     jobTitle: tMeta("jobTitle"),
@@ -40,7 +40,7 @@ export default async function Home({ params }: { params: Promise<{ locale: strin
 
   return (
     <>
-      <JsonLd data={personJsonLd} />
+      <JsonLd data={profileJsonLd} />
       <div className="space-y-8">
         <h1 className="md:font-bold">
           <span className="text-3xl md:text-5xl">{t("greeting")}</span>

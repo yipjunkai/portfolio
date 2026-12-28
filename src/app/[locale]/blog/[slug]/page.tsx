@@ -4,6 +4,7 @@ import { ArrowLeftIcon } from "@heroicons/react/24/solid";
 import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import { requireLocale } from "@/i18n/locale";
+import { routing } from "@/i18n/routing";
 import { getPageMetadata } from "@/lib/seo";
 import { JsonLd, getBlogPostingJsonLd } from "@/lib/jsonLd";
 import { formatPostDate, getAllPosts, getPost } from "@/lib/blog";
@@ -17,18 +18,19 @@ export const dynamicParams = false;
 
 export async function generateMetadata({ params }: { params: Promise<{ locale: string; slug: string }> }): Promise<Metadata> {
   const { locale: requestedLocale, slug } = await params;
-  const locale = requireLocale(requestedLocale);
+  requireLocale(requestedLocale);
   const post = getPost(slug);
   if (!post) return {};
 
   const tMeta = await getTranslations("content.meta");
 
   return getPageMetadata({
-    locale,
+    locale: routing.defaultLocale,
     pathname: { pathname: "/blog/[slug]", params: { slug } },
     siteName: tMeta("siteName"),
     title: post.meta.title,
-    description: post.meta.description
+    description: post.meta.description,
+    localized: false
   });
 }
 
@@ -39,10 +41,9 @@ export default async function BlogPost({ params }: { params: Promise<{ locale: s
   if (!post) notFound();
 
   const t = await getTranslations("common.blog");
-  const tMeta = await getTranslations("content.meta");
+  const tMeta = await getTranslations({ locale: routing.defaultLocale, namespace: "content.meta" });
 
   const jsonLd = getBlogPostingJsonLd({
-    locale,
     slug: post.meta.slug,
     title: post.meta.title,
     description: post.meta.description,
@@ -66,11 +67,20 @@ export default async function BlogPost({ params }: { params: Promise<{ locale: s
           <span aria-hidden="true">-</span>
           <span>{t("readingTime", { minutes: post.meta.readingMinutes })}</span>
         </div>
-        <h1 className="text-4xl font-bold text-balance">{post.meta.title}</h1>
-        {post.meta.description && <p className="text-lg text-pretty text-muted-foreground">{post.meta.description}</p>}
+        <h1 lang={routing.defaultLocale} className="text-4xl font-bold text-balance">
+          {post.meta.title}
+        </h1>
+        {post.meta.description && (
+          <p lang={routing.defaultLocale} className="text-lg text-pretty text-muted-foreground">
+            {post.meta.description}
+          </p>
+        )}
       </header>
 
-      <article className="prose max-w-none prose-neutral dark:prose-invert prose-pre:border-0 prose-pre:bg-transparent prose-pre:p-0">
+      <article
+        lang={routing.defaultLocale}
+        className="prose max-w-none prose-neutral dark:prose-invert prose-pre:border-0 prose-pre:bg-transparent prose-pre:p-0"
+      >
         <Mdx source={post.content} />
       </article>
     </div>

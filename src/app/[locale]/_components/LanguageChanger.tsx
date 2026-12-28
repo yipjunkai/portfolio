@@ -13,13 +13,22 @@ import { LanguageIcon } from "@heroicons/react/24/solid";
 import { cn } from "@/components/lib/utils";
 import { useLocale, useTranslations } from "next-intl";
 import { usePathname, useRouter } from "@/i18n/navigation";
-import type { StaticPathname } from "@/i18n/routing";
+import { useParams } from "next/navigation";
 
 export default function LanguageChanger({ className, style }: ButtonHTMLAttributes<HTMLButtonElement>) {
   const t = useTranslations("common.nav");
   const locale = useLocale();
   const pathname = usePathname();
+  const { slug } = useParams<{ slug?: string }>();
   const router = useRouter();
+
+  function changeLanguage(locale: string) {
+    if (pathname === "/blog/[slug]") {
+      if (slug) router.push({ pathname, params: { slug } }, { locale });
+      return;
+    }
+    router.push(pathname, { locale });
+  }
 
   const languages: {
     name: string;
@@ -52,11 +61,7 @@ export default function LanguageChanger({ className, style }: ButtonHTMLAttribut
           <DropdownMenuLabel>{t("selectLanguage")}</DropdownMenuLabel>
           <DropdownMenuRadioGroup value={locale}>
             {languages.map(language => (
-              <DropdownMenuRadioItem
-                key={language.code}
-                value={language.code}
-                onClick={() => router.push(pathname as StaticPathname, { locale: language.code })}
-              >
+              <DropdownMenuRadioItem key={language.code} value={language.code} onClick={() => changeLanguage(language.code)}>
                 {language.icon}
                 {language.name}
               </DropdownMenuRadioItem>

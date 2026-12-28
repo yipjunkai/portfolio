@@ -2,6 +2,8 @@ import { defineRouting } from "next-intl/routing";
 
 export const routing = defineRouting({
   localePrefix: "as-needed",
+  // Page metadata declares alternates only for translated content.
+  alternateLinks: false,
   locales: ["en-SG", "zh-SG"],
   defaultLocale: "en-SG",
   pathnames: {

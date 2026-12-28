@@ -26,16 +26,20 @@ function getFullTitle(siteName: string, title?: string) {
   return title ? getTitleTemplate(siteName).replace("%s", title) : siteName;
 }
 
+export function getPageUrl(href: Href, locale: Locale) {
+  return new URL(getPathname({ href, locale }), siteConfig.url).toString();
+}
+
 export function getLanguageAlternates(href: Href) {
   const languages = routing.locales.reduce(
     (acc, locale) => {
-      acc[locale] = new URL(getPathname({ href, locale }), siteConfig.url).toString();
+      acc[locale] = getPageUrl(href, locale);
       return acc;
     },
     {} as Record<string, string>
   );
 
-  languages["x-default"] = new URL(getPathname({ href, locale: routing.defaultLocale }), siteConfig.url).toString();
+  languages["x-default"] = getPageUrl(href, routing.defaultLocale);
 
   return languages;
 }
@@ -45,15 +49,17 @@ export function getPageMetadata({
   pathname,
   siteName,
   description,
-  title
+  title,
+  localized = true
 }: {
   locale: Locale;
   pathname: Href;
   siteName: string;
   description: string;
   title?: string;
+  localized?: boolean;
 }): Metadata {
-  const canonical = new URL(getPathname({ href: pathname, locale }), siteConfig.url).toString();
+  const canonical = getPageUrl(pathname, locale);
   const fullTitle = getFullTitle(siteName, title);
 
   return {
@@ -61,7 +67,7 @@ export function getPageMetadata({
     description,
     alternates: {
       canonical,
-      languages: getLanguageAlternates(pathname)
+      languages: localized ? getLanguageAlternates(pathname) : undefined
     },
     openGraph: {
       title: fullTitle,
@@ -69,7 +75,7 @@ export function getPageMetadata({
       url: canonical,
       siteName,
       locale: toOpenGraphLocale(locale),
-      alternateLocale: routing.locales.filter(currentLocale => currentLocale !== locale).map(toOpenGraphLocale),
+      alternateLocale: localized ? routing.locales.filter(currentLocale => currentLocale !== locale).map(toOpenGraphLocale) : undefined,
       type: "website",
       images: [openGraphImage]
     },

@@ -1,17 +1,14 @@
 import { siteConfig } from "@/config";
-import { getPathname } from "@/i18n/navigation";
-import { routing, type Locale, type StaticPathname } from "@/i18n/routing";
-import type { BlogPosting, Person, WebSite, WithContext } from "schema-dts";
+import { routing, type Locale } from "@/i18n/routing";
+import type { BlogPosting, Person, ProfilePage, WebSite, WithContext } from "schema-dts";
+import { getPageUrl } from "./seo";
 import { openGraphImage } from "./socialImages";
 
 const PERSON_ID = `${siteConfig.url}/#person`;
 const WEBSITE_ID = `${siteConfig.url}/#website`;
+const PROFILE_URL = getPageUrl("/", routing.defaultLocale);
 
-function absoluteUrl(path: StaticPathname, locale: Locale) {
-  return new URL(getPathname({ href: path, locale }), siteConfig.url).toString();
-}
-
-export function getPersonJsonLd({
+export function getProfilePageJsonLd({
   locale,
   name,
   jobTitle,
@@ -21,19 +18,29 @@ export function getPersonJsonLd({
   name: string;
   jobTitle: string;
   description: string;
-}): WithContext<Person> {
-  return {
-    "@context": "https://schema.org",
+}): WithContext<ProfilePage> {
+  const url = getPageUrl("/", locale);
+  const person: Person = {
     "@type": "Person",
     "@id": PERSON_ID,
     name,
     jobTitle,
     description,
-    url: absoluteUrl("/", locale),
+    url: PROFILE_URL,
     email: `mailto:${siteConfig.email}`,
     image: new URL(openGraphImage.url, siteConfig.url).toString(),
     sameAs: [siteConfig.links.linkedin, siteConfig.links.github],
     knowsLanguage: [...routing.locales]
+  };
+
+  return {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${url}#profile`,
+    url,
+    inLanguage: locale,
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: person
   };
 }
 
@@ -52,14 +59,13 @@ export function getWebsiteJsonLd({
     "@id": WEBSITE_ID,
     name,
     description,
-    url: absoluteUrl("/", locale),
+    url: getPageUrl("/", locale),
     inLanguage: locale,
     author: { "@id": PERSON_ID }
   };
 }
 
 export function getBlogPostingJsonLd({
-  locale,
   slug,
   title,
   description,
@@ -67,7 +73,6 @@ export function getBlogPostingJsonLd({
   dateModified,
   authorName
 }: {
-  locale: Locale;
   slug: string;
   title: string;
   description: string;
@@ -75,7 +80,8 @@ export function getBlogPostingJsonLd({
   dateModified?: string;
   authorName: string;
 }): WithContext<BlogPosting> {
-  const url = new URL(getPathname({ href: { pathname: "/blog/[slug]", params: { slug } }, locale }), siteConfig.url).toString();
+  const locale = routing.defaultLocale;
+  const url = getPageUrl({ pathname: "/blog/[slug]", params: { slug } }, locale);
 
   return {
     "@context": "https://schema.org",
@@ -87,7 +93,7 @@ export function getBlogPostingJsonLd({
     datePublished,
     ...(dateModified ? { dateModified } : {}),
     inLanguage: locale,
-    author: { "@type": "Person", "@id": PERSON_ID, name: authorName },
+    author: { "@type": "Person", "@id": PERSON_ID, name: authorName, url: PROFILE_URL },
     publisher: { "@id": PERSON_ID }
   };
 }
